@@ -1,0 +1,286 @@
+key,year,vendor,family,linux,gl,vk,emul,tier,notes
+fbdev:cirrusfb,1994,Cirrus Logic,"GD5430/5434/5436/5440/5446/5480, Laguna 5462/5464/5465",cirrusfb,none (software),none,QEMU cirrus-vga (GD5446); 86Box GD54xx,F,QEMU emulates GD5446 exactly
+fbdev:s3fb,1994,S3,"Trio32/64/64V+/64V2, Aurora64V+, ViRGE/VX/DX/GX/GX2, Trio3D, Trio3D/2X",s3fb,none (software),none,86Box S3 Trio and ViRGE,F,
+fbdev:atyfb,1994,ATI,"Mach64 GX/CX/CT/ET/VT/GT, 3D Rage II/IIC/Pro/LT/XL/Mobility",atyfb,none (Mesa 7.11 mach64 DRI1),none,86Box Mach64GX/CT/VT/VT2/VT3,F,
+fbdev:tridentfb,1995,Trident,"TGUI9440/9660/9680, ProVidia, Cyber938x/939x, 3DImage 975/985, Blade3D, CyberBlade",tridentfb,none (software),none,86Box TGUI9440/9660/9680,F,
+fbdev:matroxfb,1995,Matrox,"Millennium, Mystique, Millennium II, G100, G200, G400, G450, G550",matroxfb,none (Mesa 7.11 mga DRI1),none,"86Box Millennium/II, Mystique/220, G100",F,
+fbdev:arkfb,1995,ARK Logic,ARK2000PV,arkfb,none (software),none,none,F,
+fbdev:sstfb,1996,3dfx,"Voodoo Graphics, Voodoo2 (3D add-on boards)",sstfb,"none (Glide, Mesa 3dfx in old Mesa)",none,86Box Voodoo 1/2,F,Pass-through 3D boards; work beside a 2D card
+fbdev:neofb,1996,NeoMagic,"MagicGraph 128/128V/128ZV/128ZV+/128XD/256AV/256ZX",neofb,none (software),none,none,F,Laptop chips
+fbdev:cyber2000fb,1997,IGS,"CyberPro 2000/2010/5000",cyber2000fb,none (software),none,none,F,
+fbdev:pm2fb,1997,3Dlabs,"Permedia 2, Permedia 2v",pm2fb,none (software),none,none,F,
+fbdev:rivafb,1997,NVIDIA/SGS,"Riva 128, Riva 128ZX (NV3)",rivafb,none (software),none,none,F,TNT and newer go through nouveau
+fbdev:i740fb,1998,Intel,i740,i740fb,none (software),none,none,F,
+fbdev:savagefb,1998,S3,"Savage3D, Savage4, Savage2000, ProSavage, Twister, SuperSavage",savagefb,none (Mesa 7.11 savage DRI1),none,none,F,
+fbdev:aty128fb,1998,ATI,"Rage 128, Rage 128 Pro, Rage 128 Ultra, Rage Mobility M3/M4",aty128fb,none (Mesa 7.11 r128 DRI1),none,QEMU ati-vga rage128p (partial 2D),F,
+fbdev:tdfxfb,1998,3dfx,"Voodoo Banshee, Voodoo3, Voodoo4/5 (VSA-100)",tdfxfb,"none (Glide, Mesa 7.11 tdfx DRI1)",none,86Box Banshee/Voodoo3,F,
+fbdev:asiliantfb,1998,Asiliant (C&T),"69000, 69030",asiliantfb,none (software),none,86Box C&T 69000,F,
+fbdev:i810fb,1999,Intel,"i810, i810-DC100, i810E, i815",i810fb,none (Mesa 7.11 i810 DRI1),none,none,F,Not covered by i915
+fbdev:pm3fb,1999,3Dlabs,"Permedia 3",pm3fb,none (software),none,none,F,
+fbdev:sm712fb,1999,Silicon Motion,"Lynx SM710/SM712/SM720 (LynxEM, LynxEM+, Lynx3DM)",sm712fb,none (software),none,none,F,Netbooks and laptops
+fbdev:sisfb,1999,SiS/XGI,"SiS 300/305/540/630/730, 315/550/650/651/661/740/741/760/761, XGI Volari V3XT/V5/V8, Z7",sisfb,none (Mesa 7.11 sis DRI1),none,none,F,
+fbdev:gx1fb,1999,National Semiconductor,Geode GX1,gx1fb,none (software),none,none,F,x86 SoC
+fbdev:kyrofb,2000,STMicro/PowerVR,"Kyro, Kyro II (STG4000/4500)",kyrofb,none (software),none,none,F,
+fbdev:vt8623fb,2002,VIA,"CLE266 (UniChrome)",vt8623fb,none (Mesa 7.11 unichrome DRI1),none,none,F,
+fbdev:viafb,2002,VIA,"UniChrome/Pro/Chrome9: CLE266, K400, K800, PM800, CN700, CX700, P4M890, K8M890, P4M900, VX800, VX855, VX900",viafb,none (Mesa 7.11 unichrome DRI1),none,none,F,
+fbdev:gxfb,2003,AMD,Geode GX,gxfb,none (software),none,none,F,x86 SoC
+fbdev:sm501fb,2004,Silicon Motion,SM501,sm501fb,none (software),none,QEMU sm501 (exact),F,Bound through mfd/sm501
+fbdev:lxfb,2005,AMD,Geode LX,lxfb,none (software),none,none,F,x86 SoC
+fbdev:sm750fb,2008,Silicon Motion,"SM750, SM718",sm750fb (staging),none (software),none,none,F,
+nouveau:NV04,1998,NVIDIA,"Riva TNT",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV05,1999,NVIDIA,"Riva TNT2, Vanta, TNT2 M64",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV10,1999,NVIDIA,"GeForce 256",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV11,2000,NVIDIA,"GeForce2 MX",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV15,2000,NVIDIA,"GeForce2 GTS/Pro/Ti/Ultra",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:nForce,2001,NVIDIA,"nForce 220/420 IGP",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV20,2001,NVIDIA,"GeForce3",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV17,2002,NVIDIA,"GeForce4 MX",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV25,2002,NVIDIA,"GeForce4 Ti",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:nForce2,2002,NVIDIA,"nForce2 IGP",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV18,2003,NVIDIA,"GeForce4 MX AGP 8x",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV28,2003,NVIDIA,"GeForce4 Ti AGP 8x",nouveau,"none (Mesa 21.3 Amber nouveau_vieux)",none,none,K,
+nouveau:NV30,2003,NVIDIA,"GeForce FX 5800",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV31,2003,NVIDIA,"GeForce FX 5600",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV34,2003,NVIDIA,"GeForce FX 5200",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV35,2003,NVIDIA,"GeForce FX 5900",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV36,2003,NVIDIA,"GeForce FX 5700",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV40,2004,NVIDIA,"GeForce 6800",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV41,2004,NVIDIA,"GeForce 6800 (NV41)",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV42,2004,NVIDIA,"GeForce 6800 (NV42)",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV43,2004,NVIDIA,"GeForce 6600",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV44,2004,NVIDIA,"GeForce 6200 TurboCache",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV44A,2004,NVIDIA,"GeForce 6200 AGP",nouveau,nv30 (gallium),none,none,K,
+nouveau:NV45,2004,NVIDIA,"GeForce 6800 PCIe",nouveau,nv30 (gallium),none,none,K,
+nouveau:G70,2005,NVIDIA,"GeForce 7800",nouveau,nv30 (gallium),none,none,K,
+nouveau:C51,2005,NVIDIA,"GeForce 6100/6150 IGP",nouveau,nv30 (gallium),none,none,K,
+nouveau:G72,2006,NVIDIA,"GeForce 7300/7500",nouveau,nv30 (gallium),none,none,K,
+nouveau:G71,2006,NVIDIA,"GeForce 7900/7950",nouveau,nv30 (gallium),none,none,K,
+nouveau:G73,2006,NVIDIA,"GeForce 7600",nouveau,nv30 (gallium),none,none,K,
+nouveau:C61,2006,NVIDIA,"GeForce 7025/7050 IGP",nouveau,nv30 (gallium),none,none,K,
+nouveau:G80,2006,NVIDIA,"GeForce 8800 GTX/GTS",nouveau,nv50 (gallium),none,none,K,
+nouveau:C73,2007,NVIDIA,"GeForce 7100/7150 IGP (MCP73)",nouveau,nv30 (gallium),none,none,K,
+nouveau:C67,2007,NVIDIA,"GeForce 7000M/7050 IGP (MCP67)",nouveau,nv30 (gallium),none,none,K,
+nouveau:C68,2007,NVIDIA,"GeForce 7025/7050 IGP (MCP68)",nouveau,nv30 (gallium),none,none,K,
+nouveau:G84,2007,NVIDIA,"GeForce 8600",nouveau,nv50 (gallium),none,none,K,
+nouveau:G86,2007,NVIDIA,"GeForce 8400/8500",nouveau,nv50 (gallium),none,none,K,
+nouveau:G92,2007,NVIDIA,"GeForce 8800 GT/GTS 512, 9800",nouveau,nv50 (gallium),none,none,K,
+nouveau:G94,2008,NVIDIA,"GeForce 9600",nouveau,nv50 (gallium),none,none,K,
+nouveau:G96,2008,NVIDIA,"GeForce 9400/9500",nouveau,nv50 (gallium),none,none,K,
+nouveau:G98,2008,NVIDIA,"GeForce 8400 GS/9300",nouveau,nv50 (gallium),none,none,K,
+nouveau:GT200,2008,NVIDIA,"GeForce GTX 260/280/285/295",nouveau,nv50 (gallium),none,none,K,
+nouveau:MCP77/MCP78,2008,NVIDIA,"GeForce 8100/8200/8300 IGP",nouveau,nv50 (gallium),none,none,K,
+nouveau:MCP79/MCP7A,2008,NVIDIA,"GeForce 9300/9400 IGP, ION",nouveau,nv50 (gallium),none,none,K,
+nouveau:GT215,2009,NVIDIA,"GeForce GT 240",nouveau,nv50 (gallium),none,none,K,
+nouveau:GT216,2009,NVIDIA,"GeForce GT 220",nouveau,nv50 (gallium),none,none,K,
+nouveau:GT218,2009,NVIDIA,"GeForce 210, G 310",nouveau,nv50 (gallium),none,none,K,
+nouveau:MCP89,2010,NVIDIA,"GeForce 320M IGP",nouveau,nv50 (gallium),none,none,K,
+nouveau:GF100,2010,NVIDIA,"GeForce GTX 465/470/480",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF104,2010,NVIDIA,"GeForce GTX 460",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF106,2010,NVIDIA,"GeForce GTS 450",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF108,2010,NVIDIA,"GeForce GT 430/440",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF110,2010,NVIDIA,"GeForce GTX 570/580",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF114,2011,NVIDIA,"GeForce GTX 560",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF116,2011,NVIDIA,"GeForce GTX 550 Ti",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF119,2011,NVIDIA,"GeForce GT 520/610",nouveau,nvc0 (gallium),none,none,K,
+nouveau:GF117,2012,NVIDIA,"GeForce GT 620M/710M (display-less)",nouveau,nvc0 (gallium),none,none,K,Optimus-only render GPU
+nouveau:GK104,2012,NVIDIA,"GeForce GTX 670/680/760/770",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GK106,2012,NVIDIA,"GeForce GTX 650 Ti/660",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GK107,2012,NVIDIA,"GeForce GT 640/650",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GK110,2013,NVIDIA,"GeForce GTX 780/Titan",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GK110B,2013,NVIDIA,"GeForce GTX 780 Ti/Titan Black",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GK208,2013,NVIDIA,"GeForce GT 630/640 rev2, GT 710/730",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GK208B,2013,NVIDIA,"GeForce GT 710/720",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GM107,2014,NVIDIA,"GeForce GTX 745/750/750 Ti",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GM108,2014,NVIDIA,"GeForce 830M/840M/930M/940M",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:GM204,2014,NVIDIA,"GeForce GTX 970/980",nouveau,nvc0 (gallium),NVK,VFIO passthrough only,K,"Needs NVIDIA signed firmware for acceleration, no reclocking"
+nouveau:GM200,2015,NVIDIA,"GeForce GTX 980 Ti/Titan X",nouveau,nvc0 (gallium),NVK,none,K,"Signed firmware, no reclocking"
+nouveau:GM206,2015,NVIDIA,"GeForce GTX 950/960",nouveau,nvc0 (gallium),NVK,none,K,"Signed firmware, no reclocking"
+nouveau:GP100,2016,NVIDIA,"Tesla P100 (compute)",nouveau,nvc0 (gallium),NVK,none,C,No display engine
+nouveau:GP102,2016,NVIDIA,"GeForce GTX 1080 Ti/Titan Xp",nouveau,nvc0 (gallium),NVK,none,K,"Signed firmware, no reclocking"
+nouveau:GP104,2016,NVIDIA,"GeForce GTX 1070/1080",nouveau,nvc0 (gallium),NVK,none,K,"Signed firmware, no reclocking"
+nouveau:GP106,2016,NVIDIA,"GeForce GTX 1060",nouveau,nvc0 (gallium),NVK,none,K,"Signed firmware, no reclocking"
+nouveau:GP107,2016,NVIDIA,"GeForce GTX 1050/1050 Ti",nouveau,nvc0 (gallium),NVK,none,K,"Signed firmware, no reclocking"
+nouveau:GP108,2017,NVIDIA,"GeForce GT 1030, MX150",nouveau,nvc0 (gallium),NVK,none,K,"Signed firmware, no reclocking"
+nouveau:GV100,2017,NVIDIA,"Titan V, Tesla V100",nouveau,nvc0 (gallium),NVK,none,K,
+nouveau:TU102,2018,NVIDIA,"GeForce RTX 2080 Ti",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:TU104,2018,NVIDIA,"GeForce RTX 2070 Super/2080",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:TU106,2018,NVIDIA,"GeForce RTX 2060/2070",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:TU116,2019,NVIDIA,"GeForce GTX 1660",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:TU117,2019,NVIDIA,"GeForce GTX 1650",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GA100,2020,NVIDIA,"A100 (compute)",nouveau (GSP),Zink on NVK,NVK,none,C,No display engine
+nouveau:GA102,2020,NVIDIA,"GeForce RTX 3080/3090",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GA104,2020,NVIDIA,"GeForce RTX 3060 Ti/3070",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GA106,2021,NVIDIA,"GeForce RTX 3050/3060",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GA107,2021,NVIDIA,"GeForce RTX 3050 laptop/2050",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GA103,2022,NVIDIA,"GeForce RTX 3060 Ti/3080 Ti laptop",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GH100,2022,NVIDIA,"H100 (compute)",nouveau (GSP),Zink on NVK,NVK,none,C,No display engine
+nouveau:AD102,2022,NVIDIA,"GeForce RTX 4090",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:AD103,2022,NVIDIA,"GeForce RTX 4080",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:AD104,2023,NVIDIA,"GeForce RTX 4070",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:AD106,2023,NVIDIA,"GeForce RTX 4060 Ti",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:AD107,2023,NVIDIA,"GeForce RTX 4050/4060",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GB100,2024,NVIDIA,"B200 (compute)",nouveau (GSP),Zink on NVK,NVK,none,C,No display engine
+nouveau:GB102,2024,NVIDIA,"B100 (compute)",nouveau (GSP),Zink on NVK,NVK,none,C,No display engine
+nouveau:GB202,2025,NVIDIA,"GeForce RTX 5090",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GB203,2025,NVIDIA,"GeForce RTX 5070 Ti/5080",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GB205,2025,NVIDIA,"GeForce RTX 5070",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GB206,2025,NVIDIA,"GeForce RTX 5060/5060 Ti",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+nouveau:GB207,2025,NVIDIA,"GeForce RTX 5050",nouveau (GSP),Zink on NVK,NVK,none,K,GSP firmware required
+radeon:R100,2000,AMD/ATI,"Radeon (7200), Radeon DDR/SDR",radeon,"none (Mesa 21.3 Amber r100)",none,none,K,
+radeon:RV100,2001,AMD/ATI,"Radeon VE/7000, Mobility M6",radeon,"none (Mesa 21.3 Amber r100)",none,QEMU ati-vga rv100 (partial 2D),K,
+radeon:RS100,2001,AMD/ATI,"Radeon IGP 320",radeon,"none (Mesa 21.3 Amber r100)",none,none,K,
+radeon:RV200,2001,AMD/ATI,"Radeon 7500, Mobility M7",radeon,"none (Mesa 21.3 Amber r100)",none,none,K,
+radeon:R200,2001,AMD/ATI,"Radeon 8500/9100",radeon,"none (Mesa 21.3 Amber r200)",none,none,K,
+radeon:RS200,2002,AMD/ATI,"Radeon IGP 340/7000 IGP",radeon,"none (Mesa 21.3 Amber r100)",none,none,K,
+radeon:RV250,2002,AMD/ATI,"Radeon 9000, Mobility M9",radeon,"none (Mesa 21.3 Amber r200)",none,none,K,
+radeon:R300,2002,AMD/ATI,"Radeon 9500/9700",radeon,r300 (gallium),none,none,K,
+radeon:RV280,2003,AMD/ATI,"Radeon 9200/9250",radeon,"none (Mesa 21.3 Amber r200)",none,none,K,
+radeon:RS300,2003,AMD/ATI,"Radeon 9100 IGP",radeon,"none (Mesa 21.3 Amber r200)",none,none,K,
+radeon:R350,2003,AMD/ATI,"Radeon 9800",radeon,r300 (gallium),none,none,K,
+radeon:RV350,2003,AMD/ATI,"Radeon 9550/9600, X300",radeon,r300 (gallium),none,none,K,
+radeon:RV380,2004,AMD/ATI,"Radeon X300/X550/X600",radeon,r300 (gallium),none,none,K,
+radeon:R420,2004,AMD/ATI,"Radeon X800 (AGP)",radeon,r300 (gallium),none,none,K,
+radeon:R423,2004,AMD/ATI,"Radeon X800 (PCIe)",radeon,r300 (gallium),none,none,K,
+radeon:RV410,2004,AMD/ATI,"Radeon X700",radeon,r300 (gallium),none,none,K,
+radeon:RS400,2004,AMD/ATI,"Radeon Xpress 200 IGP",radeon,r300 (gallium),none,none,K,
+radeon:RS480,2005,AMD/ATI,"Radeon Xpress 200/1100 IGP",radeon,r300 (gallium),none,none,K,
+radeon:RV515,2005,AMD/ATI,"Radeon X1300/X1550",radeon,r300 (gallium),none,none,K,
+radeon:R520,2005,AMD/ATI,"Radeon X1800",radeon,r300 (gallium),none,none,K,
+radeon:RV530,2005,AMD/ATI,"Radeon X1600",radeon,r300 (gallium),none,none,K,
+radeon:RS600,2006,AMD/ATI,"Radeon Xpress 1250 (Intel chipset)",radeon,r300 (gallium),none,none,K,
+radeon:RV560,2006,AMD/ATI,"Radeon X1650 XT",radeon,r300 (gallium),none,none,K,
+radeon:RV570,2006,AMD/ATI,"Radeon X1950 Pro",radeon,r300 (gallium),none,none,K,
+radeon:R580,2006,AMD/ATI,"Radeon X1900/X1950",radeon,r300 (gallium),none,none,K,
+radeon:RS690,2007,AMD/ATI,"Radeon X1200/X1250 IGP",radeon,r300 (gallium),none,none,K,
+radeon:RS740,2007,AMD/ATI,"Radeon 2100 IGP",radeon,r300 (gallium),none,none,K,
+radeon:R600,2007,AMD/ATI,"Radeon HD 2900",radeon,r600 (gallium),none,none,K,
+radeon:RV610,2007,AMD/ATI,"Radeon HD 2400",radeon,r600 (gallium),none,none,K,
+radeon:RV630,2007,AMD/ATI,"Radeon HD 2600",radeon,r600 (gallium),none,none,K,
+radeon:RV670,2007,AMD/ATI,"Radeon HD 3850/3870",radeon,r600 (gallium),none,none,K,
+radeon:RV620,2008,AMD/ATI,"Radeon HD 3450/3470",radeon,r600 (gallium),none,none,K,
+radeon:RV635,2008,AMD/ATI,"Radeon HD 3650",radeon,r600 (gallium),none,none,K,
+radeon:RS780,2008,AMD/ATI,"Radeon HD 3200/3300 IGP",radeon,r600 (gallium),none,none,K,
+radeon:RV770,2008,AMD/ATI,"Radeon HD 4850/4870",radeon,r600 (gallium),none,none,K,
+radeon:RV730,2008,AMD/ATI,"Radeon HD 4650/4670",radeon,r600 (gallium),none,none,K,
+radeon:RV710,2008,AMD/ATI,"Radeon HD 4350/4550",radeon,r600 (gallium),none,none,K,
+radeon:RV740,2009,AMD/ATI,"Radeon HD 4770",radeon,r600 (gallium),none,none,K,
+radeon:RS880,2009,AMD/ATI,"Radeon HD 4200/4250/4290 IGP",radeon,r600 (gallium),none,none,K,
+radeon:CYPRESS,2009,AMD/ATI,"Radeon HD 5850/5870",radeon,r600 (gallium),none,none,K,
+radeon:HEMLOCK,2009,AMD/ATI,"Radeon HD 5970",radeon,r600 (gallium),none,none,K,
+radeon:JUNIPER,2009,AMD/ATI,"Radeon HD 5750/5770",radeon,r600 (gallium),none,none,K,
+radeon:REDWOOD,2010,AMD/ATI,"Radeon HD 5550/5570/5670",radeon,r600 (gallium),none,none,K,
+radeon:CEDAR,2010,AMD/ATI,"Radeon HD 5450",radeon,r600 (gallium),none,none,K,
+radeon:BARTS,2010,AMD,"Radeon HD 6850/6870",radeon,r600 (gallium),none,none,K,
+radeon:CAYMAN,2010,AMD,"Radeon HD 6950/6970",radeon,r600 (gallium),none,none,K,
+radeon:PALM,2011,AMD,"Radeon HD 6250/6310 (Brazos APU)",radeon,r600 (gallium),none,none,K,
+radeon:SUMO,2011,AMD,"Radeon HD 6520G/6550D (Llano APU)",radeon,r600 (gallium),none,none,K,
+radeon:SUMO2,2011,AMD,"Radeon HD 6410D/6480G (Llano APU)",radeon,r600 (gallium),none,none,K,
+radeon:TURKS,2011,AMD,"Radeon HD 6570/6670",radeon,r600 (gallium),none,none,K,
+radeon:CAICOS,2011,AMD,"Radeon HD 6450",radeon,r600 (gallium),none,none,K,
+radeon:ARUBA,2012,AMD,"Radeon HD 7480D/7660D (Trinity/Richland APU)",radeon,r600 (gallium),none,none,K,
+amdgpu:TAHITI,2012,AMD,"Radeon HD 7950/7970, R9 280",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN1
+amdgpu:PITCAIRN,2012,AMD,"Radeon HD 7850/7870, R7 370",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN1
+amdgpu:VERDE,2012,AMD,"Radeon HD 7750/7770",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN1
+amdgpu:OLAND,2013,AMD,"Radeon HD 8570, R7 240/250",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN1
+amdgpu:HAINAN,2013,AMD,"Radeon HD 8500M (display-less)",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN1 render-only
+amdgpu:BONAIRE,2013,AMD,"Radeon HD 7790, R7 260",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN2
+amdgpu:HAWAII,2013,AMD,"Radeon R9 290/390",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN2
+amdgpu:KABINI,2013,AMD,"Radeon HD 8200-8400 (Kabini/Temash APU)",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN2
+amdgpu:KAVERI,2014,AMD,"Radeon R7 (Kaveri/Godavari APU)",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN2
+amdgpu:MULLINS,2014,AMD,"Radeon R2-R6 (Mullins/Beema APU)",amdgpu / radeon,radeonsi,RADV (Vulkan 1.3),none,K,GCN2
+amdgpu:TOPAZ,2014,AMD,"Radeon R7 M260/M265 (display-less)",amdgpu,radeonsi,RADV,none,K,GCN3 render-only
+amdgpu:TONGA,2014,AMD,"Radeon R9 285/380",amdgpu,radeonsi,RADV,none,K,GCN3
+amdgpu:FIJI,2015,AMD,"Radeon R9 Fury/Nano",amdgpu,radeonsi,RADV,none,K,GCN3
+amdgpu:CARRIZO,2015,AMD,"Radeon R5-R7 (Carrizo/Bristol Ridge APU)",amdgpu,radeonsi,RADV,none,K,GCN3
+amdgpu:STONEY,2016,AMD,"Radeon R2-R5 (Stoney Ridge APU)",amdgpu,radeonsi,RADV,none,K,GCN3
+amdgpu:POLARIS10,2016,AMD,"Radeon RX 470/480/570/580",amdgpu,radeonsi,RADV,none,K,GCN4
+amdgpu:POLARIS11,2016,AMD,"Radeon RX 460/560",amdgpu,radeonsi,RADV,none,K,GCN4
+amdgpu:POLARIS12,2017,AMD,"Radeon RX 540/550",amdgpu,radeonsi,RADV,none,K,GCN4
+amdgpu:VEGA10,2017,AMD,"Radeon RX Vega 56/64",amdgpu,radeonsi,RADV,none,K,GCN5
+amdgpu:RAVEN,2017,AMD,"Radeon Vega 3-11 (Raven/Picasso APU)",amdgpu,radeonsi,RADV,none,K,GCN5
+amdgpu:VEGAM,2018,AMD,"Radeon RX Vega M (Kaby Lake-G)",amdgpu,radeonsi,RADV,none,K,GCN4
+amdgpu:VEGA12,2018,AMD,"Radeon Pro Vega 16/20",amdgpu,radeonsi,RADV,none,K,GCN5
+amdgpu:VEGA20,2018,AMD,"Radeon VII, Instinct MI50/MI60",amdgpu,radeonsi,RADV,none,K,GCN5
+amdgpu:NAVI10,2019,AMD,"Radeon RX 5600/5700",amdgpu,radeonsi,RADV,none,K,RDNA1
+amdgpu:NAVI14,2019,AMD,"Radeon RX 5300/5500",amdgpu,radeonsi,RADV,none,K,RDNA1
+amdgpu:NAVI12,2020,AMD,"Radeon Pro 5600M/V520",amdgpu,radeonsi,RADV,none,K,RDNA1
+amdgpu:RENOIR,2020,AMD,"Radeon Vega (Renoir/Lucienne/Cezanne APU)",amdgpu,radeonsi,RADV,none,K,GCN5
+amdgpu:ARCTURUS,2020,AMD,"Instinct MI100 (compute)",amdgpu,none,none,none,C,No display engine
+amdgpu:SIENNA_CICHLID,2020,AMD,"Radeon RX 6800/6900 (Navi 21)",amdgpu,radeonsi,RADV,none,K,RDNA2
+amdgpu:NAVY_FLOUNDER,2021,AMD,"Radeon RX 6700 (Navi 22)",amdgpu,radeonsi,RADV,none,K,RDNA2
+amdgpu:DIMGREY_CAVEFISH,2021,AMD,"Radeon RX 6600 (Navi 23)",amdgpu,radeonsi,RADV,none,K,RDNA2
+amdgpu:CYAN_SKILLFISH,2021,AMD,"Cyan Skillfish APU (Navi 1x based)",amdgpu,radeonsi,RADV,none,K,RDNA1; year approximate
+amdgpu:ALDEBARAN,2021,AMD,"Instinct MI200 (compute)",amdgpu,none,none,none,C,No display engine
+amdgpu:BEIGE_GOBY,2022,AMD,"Radeon RX 6400/6500 (Navi 24)",amdgpu,radeonsi,RADV,none,K,RDNA2
+amdgpu:YELLOW_CARP,2022,AMD,"Radeon 660M/680M (Rembrandt APU)",amdgpu,radeonsi,RADV,none,K,RDNA2
+amdgpu:IPD-RDNA2,2022,AMD,"Van Gogh (Steam Deck), Raphael, Mendocino iGPUs",amdgpu (IP discovery),radeonsi,RADV,none,K,Matched by PCI class
+amdgpu:IPD-RDNA3,2022,AMD,"Radeon RX 7000 (Navi 31/32/33), Phoenix, Hawk Point",amdgpu (IP discovery),radeonsi,RADV,none,K,Matched by PCI class
+amdgpu:IPD-CDNA3,2023,AMD,"Instinct MI300 (compute)",amdgpu (IP discovery),none,none,none,C,No display engine
+amdgpu:IPD-RDNA35,2024,AMD,"Strix Point, Krackan Point, Strix Halo iGPUs",amdgpu (IP discovery),radeonsi,RADV,none,K,Matched by PCI class
+amdgpu:IPD-RDNA4,2025,AMD,"Radeon RX 9000 (Navi 44/48)",amdgpu (IP discovery),radeonsi,RADV,none,K,Matched by PCI class
+intel:I830,2001,Intel,"830M (Gen2)",i915,"none (Mesa 21.3 Amber i915)",none,none,K,
+intel:I845G,2002,Intel,"845G (Gen2)",i915,"none (Mesa 21.3 Amber i915)",none,none,K,
+intel:I85X,2003,Intel,"852GM/855GM (Gen2)",i915,"none (Mesa 21.3 Amber i915)",none,none,K,
+intel:I865G,2003,Intel,"865G (Gen2)",i915,"none (Mesa 21.3 Amber i915)",none,none,K,
+intel:I915G,2004,Intel,"GMA 900 915G (Gen3)",i915,i915 (gallium),none,none,K,
+intel:I915GM,2005,Intel,"GMA 900 915GM (Gen3)",i915,i915 (gallium),none,none,K,
+intel:I945G,2005,Intel,"GMA 950 945G (Gen3)",i915,i915 (gallium),none,none,K,
+intel:I945GM,2006,Intel,"GMA 950 945GM (Gen3)",i915,i915 (gallium),none,none,K,
+intel:I965G,2006,Intel,"GMA 3000/X3000 (Gen4)",i915,crocus (gallium),none,none,K,
+intel:I965GM,2007,Intel,"GMA X3100 (Gen4)",i915,crocus (gallium),none,none,K,
+intel:G33,2007,Intel,"GMA 3100 G31/G33/Q33/Q35 (Gen3)",i915,i915 (gallium),none,none,K,
+intel:G45,2008,Intel,"GMA 4500/X4500 G41/G43/G45/Q45 (Gen4.5)",i915,crocus (gallium),none,none,K,
+intel:GM45,2008,Intel,"GMA 4500MHD GM45 (Gen4.5)",i915,crocus (gallium),none,none,K,
+intel:PNV,2010,Intel,"GMA 3150 Pineview Atom (Gen3)",i915,i915 (gallium),none,none,K,
+intel:ILK,2010,Intel,"HD Graphics Ironlake (Gen5)",i915,crocus (gallium),none,none,K,
+intel:SNB,2011,Intel,"HD 2000/3000 Sandy Bridge (Gen6)",i915,crocus (gallium),none,none,K,
+intel:IVB,2012,Intel,"HD 2500/4000 Ivy Bridge (Gen7)",i915,crocus (gallium),hasvk,none,K,
+intel:VLV,2013,Intel,"HD Graphics Bay Trail (Gen7)",i915,crocus (gallium),hasvk,none,K,
+intel:HSW,2013,Intel,"HD 4x00/5x00, Iris Haswell (Gen7.5)",i915,crocus (gallium),hasvk,none,K,
+intel:BDW,2014,Intel,"HD 5x00/6x00, Iris Broadwell (Gen8)",i915,iris (gallium),hasvk,none,K,
+intel:CHV,2015,Intel,"HD Graphics Braswell/Cherry Trail (Gen8)",i915,iris (gallium),hasvk,none,K,
+intel:SKL,2015,Intel,"HD/Iris 5xx Skylake (Gen9)",i915,iris (gallium),ANV,none,K,
+intel:BXT,2016,Intel,"HD 500/505 Apollo Lake (Gen9)",i915,iris (gallium),ANV,none,K,
+intel:KBL,2016,Intel,"HD/Iris 6xx Kaby Lake (Gen9.5)",i915,iris (gallium),ANV,none,K,
+intel:GLK,2017,Intel,"UHD 600/605 Gemini Lake (Gen9.5)",i915,iris (gallium),ANV,none,K,
+intel:CFL,2017,Intel,"UHD/Iris 6xx Coffee Lake (Gen9.5)",i915,iris (gallium),ANV,none,K,
+intel:AML,2018,Intel,"UHD 615/617 Amber Lake (Gen9.5)",i915,iris (gallium),ANV,none,K,
+intel:WHL,2018,Intel,"UHD 620 Whiskey Lake (Gen9.5)",i915,iris (gallium),ANV,none,K,
+intel:CML,2019,Intel,"UHD 6xx Comet Lake (Gen9.5)",i915,iris (gallium),ANV,none,K,
+intel:ICL,2019,Intel,"Iris Plus Ice Lake (Gen11)",i915,iris (gallium),ANV,none,K,
+intel:EHL,2020,Intel,"Elkhart Lake (Gen11)",i915,iris (gallium),ANV,none,K,
+intel:TGL,2020,Intel,"Iris Xe Tiger Lake (Gen12 Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:DG1,2020,Intel,"Iris Xe MAX / DG1 (Xe-LP discrete)",i915 / xe,iris (gallium),ANV,none,K,
+intel:JSL,2021,Intel,"Jasper Lake (Gen11)",i915,iris (gallium),ANV,none,K,
+intel:RKL,2021,Intel,"UHD 730/750 Rocket Lake (Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:ADLS,2021,Intel,"UHD 7xx Alder Lake-S (Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:ADLP,2022,Intel,"Iris Xe Alder Lake-P (Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:RPLS,2022,Intel,"UHD 7xx Raptor Lake-S (Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:DG2,2022,Intel,"Arc A-series Alchemist (Xe-HPG)",i915 / xe,iris (gallium),ANV,none,K,
+intel:ATS_M,2022,Intel,"Data Center GPU Flex (Xe-HPG)",i915 / xe,iris (gallium),ANV,none,K,
+intel:ADLN,2023,Intel,"UHD Alder Lake-N (Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:RPLU,2023,Intel,"Raptor Lake-U (Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:RPLP,2023,Intel,"Iris Xe Raptor Lake-P/H (Xe-LP)",i915 / xe,iris (gallium),ANV,none,K,
+intel:MTL,2023,Intel,"Arc Graphics Meteor Lake (Xe-LPG)",i915 / xe,iris (gallium),ANV,none,K,
+intel:ARL,2024,Intel,"Arc Graphics Arrow Lake (Xe-LPG)",i915 / xe,iris (gallium),ANV,none,K,
+intel:LNL,2024,Intel,"Arc 130V/140V Lunar Lake (Xe2)",xe,iris (gallium),ANV,none,K,
+intel:BMG,2024,Intel,"Arc B-series Battlemage (Xe2-HPG)",xe,iris (gallium),ANV,none,K,
+intel:PTL,2026,Intel,"Panther Lake (Xe3)",xe,iris (gallium),ANV,none,K,Year approximate
+intel:WCL,2026,Intel,"Wildcat Lake (Xe3)",xe,iris (gallium),ANV,none,K,Year approximate
+intel:NVLS,2026,Intel,"Nova Lake-S",xe,iris (gallium),ANV,none,K,Year approximate
+intel:NVLP,2026,Intel,"Nova Lake-P",xe,iris (gallium),ANV,none,K,Year approximate
+intel:CRI,2026,Intel,"Crescent Island (data center)",xe,none,none,none,C,Not a VGA-class device
+drm:ast,2005,ASPEED,"AST2000/2100/2200/2300/2400/2500/2600 server BMC graphics",ast,none (software),none,none,K,
+drm:mgag200,2006,Matrox,"G200SE/G200EV/G200WB/G200EH/G200ER/G200EW3 server graphics",mgag200,none (software),none,none,K,
+drm:gma500,2008,Intel (PowerVR),"GMA 500/600/3600/3650 (Poulsbo, Oaktrail, Cedarview)",gma500,none (software),none,none,K,
+drm:udl,2008,DisplayLink,"USB 2.0 display adapters (DL-1x0/1x5)",udl,none (software),none,none,U,USB display adapter
+drm:gm12u320,2012,Grain Media,"GM12U320 USB projectors (Acer C120)",gm12u320,none (software),none,none,U,USB display adapter
+drm:hibmc,2016,Huawei,"Hi171x BMC graphics",hibmc,none (software),none,none,K,Server BMC
+drm:gud,2021,Generic,"USB Generic Display gadgets",gud,none (software),none,none,U,USB display adapter
+drm:vmwgfx,2003,VMware,"SVGA II virtual GPU",vmwgfx,svga (gallium),none,QEMU vmware-svga (2D only),V,Virtual
+drm:bochs,2008,QEMU/Bochs,"Bochs VBE / QEMU std VGA",bochs,none (software),none,QEMU VGA (exact),V,Virtual
+drm:cirrus-qemu,2008,QEMU,"QEMU Cirrus GD5446",cirrus-qemu,none (software),none,QEMU cirrus-vga (exact),V,Virtual
+drm:vboxvideo,2008,Oracle,"VirtualBox VGA (VBoxVGA/VBoxSVGA)",vboxvideo,none (software),none,none,V,Virtual
+drm:qxl,2010,Red Hat,"QXL paravirtual GPU",qxl,none (software),none,QEMU qxl (exact),V,Virtual
+drm:virtio,2015,OASIS,"virtio-gpu",virtio-gpu,virgl / venus,venus,QEMU virtio-gpu (exact),V,Virtual
+drm:hyperv,2020,Microsoft,"Hyper-V synthetic video",hyperv_drm,none (software),none,none,V,Virtual

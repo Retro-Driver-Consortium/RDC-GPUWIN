@@ -1,0 +1,8 @@
+{
+    "file_format_version": "1.0.0",
+    "ICD": {
+        "library_path": ".\\GWSW3D.DLL",
+        "api_version": "1.4.363"
+    },
+    "gpuwin_software": true
+}

@@ -1,0 +1,73 @@
+/* GWPANEL1.RC - the GPUWIN Control Panel for Windows 1.x and 2.x: no combo
+   boxes, no dialog fonts (only the wide system font), no captioned dialogs on
+   Windows 1.x - list boxes, plain check boxes, and the program's own buttons
+   as BS_USERBUTTON. SPDX-License-Identifier: GPL-2.0-or-later */
+#include <windows.h>
+#include "GWPANEL.H"
+
+#define OWN BS_USERBUTTON | WS_TABSTOP
+#define PIC BS_USERBUTTON | WS_DISABLED
+#define LIST WS_VSCROLL | WS_BORDER | WS_TABSTOP
+
+IDD_MAIN DIALOG 1, 1, 314, 226
+STYLE WS_POPUP | WS_DLGFRAME | WS_CLIPCHILDREN
+BEGIN
+    CONTROL         "&Display", 400, "Button", OWN, 2, 34, 60, 17
+    CONTROL         "&Color", 401, "Button", OWN, 2, 53, 60, 17
+    CONTROL         "&Screen", 402, "Button", OWN | WS_DISABLED, 2, 224, 1, 1
+    CONTROL         "D&river", 403, "Button", OWN | WS_DISABLED, 2, 224, 1, 1
+    CONTROL         "&Mouse", 404, "Button", OWN, 2, 72, 60, 17
+    CONTROL         "In&fo", 405, "Button", OWN, 2, 91, 60, 17
+    CONTROL         "&Tests", 406, "Button", OWN, 2, 110, 60, 17
+    CONTROL         "&About", 407, "Button", OWN, 2, 129, 60, 17
+
+    /* Display */
+    LTEXT           "Resolution", 300, 72, 48, 90, 8
+    LISTBOX         IDC_MODES, 72, 57, 86, 104, LBS_NOTIFY | LIST
+    LTEXT           "Colors", 301, 164, 48, 70, 8
+    LISTBOX         IDC_DEPTH, 164, 57, 74, 60, LBS_NOTIFY | LIST
+    LTEXT           "Refresh", 302, 244, 48, 68, 8
+    LISTBOX         IDC_REFRESH, 244, 57, 68, 104, LIST
+    CONTROL         "Native", IDC_NATIVE, "Button", OWN, 164, 126, 74, 15
+    LTEXT           "", IDC_CURRENT, 72, 168, 240, 9
+    LTEXT           "", IDC_STATUS, 72, 179, 240, 18
+
+    /* Color */
+    LTEXT           "Gamma", 320, 72, 50, 70, 8
+    LTEXT           "", IDC_FGAMMAV, 150, 50, 30, 8
+    CONTROL         "", IDC_FGAMMA, "ScrollBar", SBS_HORZ | WS_TABSTOP, 72, 59, 112, 9
+    LTEXT           "Brightness", 321, 72, 74, 76, 8
+    LTEXT           "", IDC_FBRIGHTV, 150, 74, 30, 8
+    CONTROL         "", IDC_FBRIGHT, "ScrollBar", SBS_HORZ | WS_TABSTOP, 72, 83, 112, 9
+    LTEXT           "Contrast", 322, 72, 98, 70, 8
+    LTEXT           "", IDC_FCONTRV, 150, 98, 34, 8
+    CONTROL         "", IDC_FCONTR, "ScrollBar", SBS_HORZ | WS_TABSTOP, 72, 107, 112, 9
+    CONTROL         "", IDC_FPREVIEW, "Button", PIC, 198, 50, 114, 66
+    CONTROL         "", IDC_FRAMPS, "Button", PIC, 72, 126, 240, 38
+    LTEXT           "", IDC_FNOTE, 72, 172, 240, 26
+    CONTROL         "Defaults", IDC_FDEFAULT, "Button", OWN, 72, 206, 62, 15
+
+    /* Mouse */
+    LTEXT           "Speed", 350, 72, 48, 90, 8
+    LISTBOX         IDC_MSPEED, 72, 57, 86, 52, LIST
+    LTEXT           "Double-click", 351, 170, 48, 90, 8
+    LISTBOX         IDC_MDBL, 170, 57, 86, 34, WS_BORDER | WS_TABSTOP
+    CONTROL         "Swap the buttons", IDC_MSWAP, "Button", BS_CHECKBOX | WS_TABSTOP, 72, 116, 146, 10
+    LTEXT           "", IDC_MNOTE, 72, 136, 240, 18
+    CONTROL         "Rate test", IDC_MTEST, "Button", OWN, 72, 160, 74, 15
+
+    /* Information */
+    CONTROL         "Report", IDC_REPORT, "Button", OWN, 72, 206, 62, 15
+
+    /* Tests */
+    CONTROL         "Color bars", IDC_TBARS, "Button", OWN, 72, 52, 112, 16
+    CONTROL         "Gradients", IDC_TGRAD, "Button", OWN, 72, 74, 112, 16
+    CONTROL         "Geometry", IDC_TSHARP, "Button", OWN, 72, 96, 112, 16
+    CONTROL         "Moving bar", IDC_TMOVE, "Button", OWN, 72, 118, 112, 16
+    CONTROL         "Mouse", IDC_TMOUSE, "Button", OWN, 72, 140, 112, 16
+
+    /* every page */
+    CONTROL         "OK", IDOK, "Button", OWN, 156, 206, 48, 15
+    CONTROL         "Cancel", IDCANCEL, "Button", OWN, 210, 206, 48, 15
+    CONTROL         "Apply", IDC_APPLY, "Button", OWN, 264, 206, 48, 15
+END

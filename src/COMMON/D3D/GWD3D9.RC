@@ -1,0 +1,28 @@
+/* GWD3D9.RC - a version older than every DirectX 9 of Microsoft's: its setup then replaces this file
+   SPDX-License-Identifier: GPL-2.0-or-later */
+#include <windows.h>
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 4,9,0,1
+PRODUCTVERSION 4,9,0,1
+FILEOS VOS__WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "ages2001 (Retro-Driver-Consortium)"
+            VALUE "FileDescription", "Direct3D 9 on the display driver's own 3D (nine, Mesa)"
+            VALUE "FileVersion", "4.09.00.0001"
+            VALUE "InternalName", "GWD3D9"
+            VALUE "LegalCopyright", "GPL-2.0-or-later"
+            VALUE "OriginalFilename", "D3D9.DLL"
+            VALUE "ProductName", "GPUWIN and WINVBE"
+            VALUE "ProductVersion", "4.09.00.0001"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

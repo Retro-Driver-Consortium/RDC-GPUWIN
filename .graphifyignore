@@ -1,0 +1,5 @@
+bin/
+fw/
+*.FW
+*.BIN
+data/GPUIDS.CSV

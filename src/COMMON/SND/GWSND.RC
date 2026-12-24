@@ -1,0 +1,24 @@
+#include <windows.h>
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     0,9,0,0
+PRODUCTVERSION  0,9,0,0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DRV
+FILESUBTYPE     VFT2_DRV_SOUND
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Retro-Driver-Consortium"
+            VALUE "FileDescription", "GPUWIN sound of HDMI and DisplayPort monitors"
+            VALUE "FileVersion", "0.9.0.0"
+            VALUE "LegalCopyright", "GPL-2.0-or-later"
+            VALUE "ProductName", "GPUWIN"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

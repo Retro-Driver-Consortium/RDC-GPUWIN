@@ -1,0 +1,62 @@
+; RDC-GPUWIN 0.1.0 - GPU drivers ported from Linux
+; OEMSETUP.INF for Windows 3.1 and Windows for Workgroups 3.1/3.11 Setup:
+;   Display -> "Other display (Requires disk from OEM)" -> path of this folder
+; GWINTEL.DRV needs 386 enhanced mode and GWINTEL.386 for the GPU drivers (in
+; the .BIN files, which GWINTEL.DRV hands to GWINTEL.386); in standard mode it
+; works through the video BIOS (VBE) only.
+
+[disks]
+1 =. ,"Microsoft Windows 3.1 Disk #1",disk1
+2 =. ,"Microsoft Windows 3.1 Disk #2",disk2
+3 =. ,"Microsoft Windows 3.1 Disk #3",disk3
+G =. ,"RDC-GPUWIN 0.1.0 Display Driver Disk",gwintel.drv
+
+[display]
+;profile = driver, description, resolution, 286 grabber, logo code, VDD, 386 grabber, ega.sys, logo data, optional section
+gwintel   = G:gwintel.drv, "RDC-GPUWIN Auto Mode (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwintel
+gwintel8  = G:gwintel.drv, "RDC-GPUWIN 256 Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwintel8
+gwintel16 = G:gwintel.drv, "RDC-GPUWIN 64K Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwintel16
+gwintel32 = G:gwintel.drv, "RDC-GPUWIN 16M Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwintel32
+gwintell  = G:gwintel.drv, "RDC-GPUWIN Auto Mode (Large fonts)", "100,120,120", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwintell
+
+; file, destination, .ini file, section, old line, new line
+
+[gwintel]
+G:gwintel.386, 0:system, system.ini, 386Enh, "device=gwintel.386", "device=gwintel.386"
+G:gwintel1.bin, 0:system
+G:gwintel2.bin, 0:system
+G:gwintel3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=0"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwintel8]
+G:gwintel.386, 0:system, system.ini, 386Enh, "device=gwintel.386", "device=gwintel.386"
+G:gwintel1.bin, 0:system
+G:gwintel2.bin, 0:system
+G:gwintel3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=8"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwintel16]
+G:gwintel.386, 0:system, system.ini, 386Enh, "device=gwintel.386", "device=gwintel.386"
+G:gwintel1.bin, 0:system
+G:gwintel2.bin, 0:system
+G:gwintel3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=16"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwintel32]
+G:gwintel.386, 0:system, system.ini, 386Enh, "device=gwintel.386", "device=gwintel.386"
+G:gwintel1.bin, 0:system
+G:gwintel2.bin, 0:system
+G:gwintel3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=32"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwintell]
+G:gwintel.386, 0:system, system.ini, 386Enh, "device=gwintel.386", "device=gwintel.386"
+G:gwintel1.bin, 0:system
+G:gwintel2.bin, 0:system
+G:gwintel3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=0"
+,, system.ini, GPUWIN, "DPI=", "DPI=120"

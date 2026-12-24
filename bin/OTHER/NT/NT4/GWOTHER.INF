@@ -1,0 +1,312 @@
+; RDC-GPUWIN 0.1.0 - GPU drivers ported from Linux
+; Windows NT 4.0 (x86)
+;
+; Windows NT 4.0 does not use Plug and Play for the display: install with
+; Control Panel > Display > Settings > Display Type > Change > Have Disk >
+; this folder, then choose the adapter.
+
+[Version]
+Signature="$CHICAGO$"
+Provider=%RDC%
+ClassGUID={4D36E968-E325-11CE-BFC1-08002BE10318}
+Class=Display
+DriverVer=12/19/2026,0.1.0.0
+
+[DestinationDirs]
+DefaultDestDir  = 11
+gwother.Miniport = 12
+gwother.Display  = 11
+
+[SourceDisksNames]
+1 = %Disk%,,,
+
+[SourceDisksFiles]
+gwother.sys = 1
+gwother.dll = 1
+
+[Manufacturer]
+%RDC% = GWOTHER.Mfg
+
+[GWOTHER.Mfg]
+%GW.0% = gwother, PCI\VEN_1013&DEV_00A0
+%GW.1% = gwother, PCI\VEN_1013&DEV_00A4
+%GW.2% = gwother, PCI\VEN_1013&DEV_00A8
+%GW.3% = gwother, PCI\VEN_1013&DEV_00AC
+%GW.4% = gwother, PCI\VEN_1013&DEV_00B8
+%GW.5% = gwother, PCI\VEN_1013&DEV_00BC
+%GW.6% = gwother, PCI\VEN_1023&DEV_9440
+%GW.7% = gwother, PCI\VEN_1023&DEV_9660
+%GW.8% = gwother, PCI\VEN_102B&DEV_0519
+%GW.9% = gwother, PCI\VEN_102B&DEV_051A
+%GW.10% = gwother, PCI\VEN_102B&DEV_051B
+%GW.11% = gwother, PCI\VEN_102B&DEV_051F
+%GW.12% = gwother, PCI\VEN_102B&DEV_0520
+%GW.13% = gwother, PCI\VEN_102B&DEV_0521
+%GW.14% = gwother, PCI\VEN_102B&DEV_0522
+%GW.15% = gwother, PCI\VEN_102B&DEV_0524
+%GW.16% = gwother, PCI\VEN_102B&DEV_0530
+%GW.17% = gwother, PCI\VEN_102B&DEV_0532
+%GW.18% = gwother, PCI\VEN_102B&DEV_0533
+%GW.19% = gwother, PCI\VEN_102B&DEV_0534
+%GW.20% = gwother, PCI\VEN_102B&DEV_0536
+%GW.21% = gwother, PCI\VEN_102B&DEV_0538
+%GW.22% = gwother, PCI\VEN_102B&DEV_053A
+%GW.23% = gwother, PCI\VEN_102B&DEV_1000
+%GW.24% = gwother, PCI\VEN_102B&DEV_1001
+%GW.25% = gwother, PCI\VEN_102C&DEV_00C0
+%GW.26% = gwother, PCI\VEN_102C&DEV_00E0
+%GW.27% = gwother, PCI\VEN_1039&DEV_0300
+%GW.28% = gwother, PCI\VEN_1039&DEV_0310
+%GW.29% = gwother, PCI\VEN_1039&DEV_0315
+%GW.30% = gwother, PCI\VEN_1039&DEV_0325
+%GW.31% = gwother, PCI\VEN_1039&DEV_0330
+%GW.32% = gwother, PCI\VEN_1039&DEV_5300
+%GW.33% = gwother, PCI\VEN_1039&DEV_5315
+%GW.34% = gwother, PCI\VEN_1039&DEV_6300
+%GW.35% = gwother, PCI\VEN_1039&DEV_6325
+%GW.36% = gwother, PCI\VEN_1039&DEV_6330
+%GW.37% = gwother, PCI\VEN_104A&DEV_0010
+%GW.38% = gwother, PCI\VEN_104C&DEV_3D07
+%GW.39% = gwother, PCI\VEN_10C8&DEV_0001
+%GW.40% = gwother, PCI\VEN_10C8&DEV_0002
+%GW.41% = gwother, PCI\VEN_10C8&DEV_0003
+%GW.42% = gwother, PCI\VEN_10C8&DEV_0004
+%GW.43% = gwother, PCI\VEN_10C8&DEV_0005
+%GW.44% = gwother, PCI\VEN_10C8&DEV_0006
+%GW.45% = gwother, PCI\VEN_10C8&DEV_0016
+%GW.46% = gwother, PCI\VEN_10C8&DEV_0025
+%GW.47% = gwother, PCI\VEN_10C8&DEV_0083
+%GW.48% = gwother, PCI\VEN_1106&DEV_1122
+%GW.49% = gwother, PCI\VEN_1106&DEV_3108
+%GW.50% = gwother, PCI\VEN_1106&DEV_3118
+%GW.51% = gwother, PCI\VEN_1106&DEV_3122
+%GW.52% = gwother, PCI\VEN_1106&DEV_3157
+%GW.53% = gwother, PCI\VEN_1106&DEV_3225
+%GW.54% = gwother, PCI\VEN_1106&DEV_3230
+%GW.55% = gwother, PCI\VEN_1106&DEV_3343
+%GW.56% = gwother, PCI\VEN_1106&DEV_3344
+%GW.57% = gwother, PCI\VEN_1106&DEV_3371
+%GW.58% = gwother, PCI\VEN_1106&DEV_5122
+%GW.59% = gwother, PCI\VEN_1106&DEV_7122
+%GW.60% = gwother, PCI\VEN_1106&DEV_7205
+%GW.61% = gwother, PCI\VEN_121A&DEV_0003
+%GW.62% = gwother, PCI\VEN_121A&DEV_0005
+%GW.63% = gwother, PCI\VEN_126F&DEV_0710
+%GW.64% = gwother, PCI\VEN_126F&DEV_0712
+%GW.65% = gwother, PCI\VEN_126F&DEV_0720
+%GW.66% = gwother, PCI\VEN_18CA&DEV_0020
+%GW.67% = gwother, PCI\VEN_18CA&DEV_0040
+%GW.68% = gwother, PCI\VEN_1A03&DEV_2000
+%GW.69% = gwother, PCI\VEN_1A03&DEV_2010
+%GW.70% = gwother, PCI\VEN_3D3D&DEV_0007
+%GW.71% = gwother, PCI\VEN_3D3D&DEV_0009
+%GW.72% = gwother, PCI\VEN_3D3D&DEV_000A
+%GW.73% = gwother, PCI\VEN_5333&DEV_5631
+%GW.74% = gwother, PCI\VEN_5333&DEV_8810
+%GW.75% = gwother, PCI\VEN_5333&DEV_8811
+%GW.76% = gwother, PCI\VEN_5333&DEV_8812
+%GW.77% = gwother, PCI\VEN_5333&DEV_8814
+%GW.78% = gwother, PCI\VEN_5333&DEV_883D
+%GW.79% = gwother, PCI\VEN_5333&DEV_8901
+%GW.80% = gwother, PCI\VEN_5333&DEV_8902
+%GW.81% = gwother, PCI\VEN_5333&DEV_8904
+%GW.82% = gwother, PCI\VEN_5333&DEV_8A01
+%GW.83% = gwother, PCI\VEN_5333&DEV_8A10
+%GW.84% = gwother, PCI\VEN_5333&DEV_8A11
+%GW.85% = gwother, PCI\VEN_5333&DEV_8A12
+%GW.86% = gwother, PCI\VEN_5333&DEV_8A13
+%GW.87% = gwother, PCI\VEN_5333&DEV_8A20
+%GW.88% = gwother, PCI\VEN_5333&DEV_8A21
+%GW.89% = gwother, PCI\VEN_5333&DEV_8A22
+%GW.90% = gwother, PCI\VEN_5333&DEV_8A25
+%GW.91% = gwother, PCI\VEN_5333&DEV_8A26
+%GW.92% = gwother, PCI\VEN_5333&DEV_8C01
+%GW.93% = gwother, PCI\VEN_5333&DEV_8C10
+%GW.94% = gwother, PCI\VEN_5333&DEV_8C11
+%GW.95% = gwother, PCI\VEN_5333&DEV_8C12
+%GW.96% = gwother, PCI\VEN_5333&DEV_8C13
+%GW.97% = gwother, PCI\VEN_5333&DEV_8C22
+%GW.98% = gwother, PCI\VEN_5333&DEV_8C24
+%GW.99% = gwother, PCI\VEN_5333&DEV_8C26
+%GW.100% = gwother, PCI\VEN_5333&DEV_8C2A
+%GW.101% = gwother, PCI\VEN_5333&DEV_8C2B
+%GW.102% = gwother, PCI\VEN_5333&DEV_8C2C
+%GW.103% = gwother, PCI\VEN_5333&DEV_8C2D
+%GW.104% = gwother, PCI\VEN_5333&DEV_8C2E
+%GW.105% = gwother, PCI\VEN_5333&DEV_8C2F
+%GW.106% = gwother, PCI\VEN_5333&DEV_8D01
+%GW.107% = gwother, PCI\VEN_5333&DEV_8D02
+%GW.108% = gwother, PCI\VEN_5333&DEV_8D03
+%GW.109% = gwother, PCI\VEN_5333&DEV_8D04
+%GW.110% = gwother, PCI\VEN_5333&DEV_9102
+%GW.111% = gwother, PCI\VEN_EDD8&DEV_A099
+
+[gwother]
+CopyFiles = gwother.Miniport, gwother.Display
+AddReg    = gwother_ClassSettings
+
+[gwother_ClassSettings]          ; Windows 2000
+HKR, Settings, InstalledDisplayDrivers,      %REG_MULTI_SZ%, gwother
+HKR, Settings, VgaCompatible,                %REG_DWORD%,    0
+HKR, Settings, DefaultSettings.BitsPerPel,   %REG_DWORD%,    16
+HKR, Settings, DefaultSettings.XResolution,  %REG_DWORD%,    800
+HKR, Settings, DefaultSettings.YResolution,  %REG_DWORD%,    600
+HKR, Settings, DefaultSettings.VRefresh,     %REG_DWORD%,    60
+
+[gwother.Miniport]
+gwother.sys
+
+[gwother.Display]
+gwother.dll
+
+[gwother.SoftwareSettings]
+AddReg = gwother_SoftwareDeviceSettings
+
+[gwother_SoftwareDeviceSettings]
+HKR,, MultiFunctionSupported,       %REG_DWORD%,    1    ; a card with an HDMI sound function:
+                                                         ; without this Windows does not start it
+HKR,, InstalledDisplayDrivers,      %REG_MULTI_SZ%, gwother
+HKR,, VgaCompatible,                %REG_DWORD%,    0
+HKR,, DefaultSettings.BitsPerPel,   %REG_DWORD%,    16
+HKR,, DefaultSettings.XResolution,  %REG_DWORD%,    800
+HKR,, DefaultSettings.YResolution,  %REG_DWORD%,    600
+HKR,, DefaultSettings.VRefresh,     %REG_DWORD%,    60
+
+[gwother.GeneralConfigData]
+MaximumDeviceMemoryConfiguration = 128
+
+[gwother.Services]
+AddService = gwother, 0x00000002, gwother_Service_Inst, gwother_EventLog_Inst
+
+[gwother_Service_Inst]
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 1                  ; SERVICE_SYSTEM_START
+ErrorControl   = 0                  ; SERVICE_ERROR_IGNORE
+LoadOrderGroup = Video
+ServiceBinary  = %12%\gwother.sys
+
+[gwother_EventLog_Inst]
+AddReg = gwother_EventLog_AddReg
+
+[gwother_EventLog_AddReg]
+HKR,,EventMessageFile,0x00020000,"%SystemRoot%\System32\IoLogMsg.dll;%SystemRoot%\System32\drivers\gwother.sys"
+HKR,,TypesSupported,0x00010001,7
+
+[Strings]
+RDC          = "RDC"
+Disk         = "RDC-GPUWIN 0.1.0 for Windows NT"
+GW.0 = "RDC-GPUWIN Cirrus Logic Alpine (GD 5430/40)"
+GW.1 = "RDC-GPUWIN Cirrus Logic Alpine (GD 5434-4)"
+GW.2 = "RDC-GPUWIN Cirrus Logic Alpine (GD 5434-8)"
+GW.3 = "RDC-GPUWIN Cirrus Logic Alpine (GD 5436)"
+GW.4 = "RDC-GPUWIN Cirrus Logic GD 5446"
+GW.5 = "RDC-GPUWIN Cirrus Logic GD 5480"
+GW.6 = "RDC-GPUWIN Trident TGUI 9440"
+GW.7 = "RDC-GPUWIN Trident TGUI 9660/938x/968x"
+GW.8 = "RDC-GPUWIN Matrox Millennium (MGA 2064W)"
+GW.9 = "RDC-GPUWIN Matrox Mystique (MGA 1064SG)"
+GW.10 = "RDC-GPUWIN Matrox Millennium II (MGA 2164W)"
+GW.11 = "RDC-GPUWIN Matrox Millennium II (MGA 2164W)"
+GW.12 = "RDC-GPUWIN Matrox MGA G200"
+GW.13 = "RDC-GPUWIN Matrox AGP"
+GW.14 = "RDC-GPUWIN Matrox Pilot (MGA G200e)"
+GW.15 = "RDC-GPUWIN mgag200 (device 0524)"
+GW.16 = "RDC-GPUWIN Matrox MGA G200EV"
+GW.17 = "RDC-GPUWIN Matrox WPCM450"
+GW.18 = "RDC-GPUWIN Matrox MGA G200EH"
+GW.19 = "RDC-GPUWIN Matrox G200eR2"
+GW.20 = "RDC-GPUWIN Matrox Integrated Matrox G200eW3 Graphics Controller"
+GW.21 = "RDC-GPUWIN Matrox MGA G200eH3"
+GW.22 = "RDC-GPUWIN mgag200 (device 053A)"
+GW.23 = "RDC-GPUWIN Matrox Productiva (MGA G100)"
+GW.24 = "RDC-GPUWIN Matrox Productiva (MGA G100)"
+GW.25 = "RDC-GPUWIN Chips & Technologies F69000 HiQVideo"
+GW.26 = "RDC-GPUWIN Chips & Technologies F65550"
+GW.27 = "RDC-GPUWIN 300/305 PCI/AGP VGA Display Adapter"
+GW.28 = "RDC-GPUWIN 315H PCI/AGP VGA Display Adapter"
+GW.29 = "RDC-GPUWIN 315 PCI/AGP VGA Display Adapter"
+GW.30 = "RDC-GPUWIN 315PRO PCI/AGP VGA Display Adapter"
+GW.31 = "RDC-GPUWIN Xabre (330)"
+GW.32 = "RDC-GPUWIN SiS540 PCI Display Adapter"
+GW.33 = "RDC-GPUWIN 550 PCI/AGP VGA Display Adapter"
+GW.34 = "RDC-GPUWIN 630/730 PCI/AGP VGA Display Adapter"
+GW.35 = "RDC-GPUWIN 65x/M650/740 PCI/AGP VGA Display Adapter"
+GW.36 = "RDC-GPUWIN 661/741/760 PCI/AGP or 662/761Gx PCIE VGA Display Adapter"
+GW.37 = "RDC-GPUWIN 3D Prophet Kyro Series (STG4000)"
+GW.38 = "RDC-GPUWIN Permedia 2 (TVP4020)"
+GW.39 = "RDC-GPUWIN MagicGraph 128 (NM2070)"
+GW.40 = "RDC-GPUWIN MagicGraph 128V (NM2090)"
+GW.41 = "RDC-GPUWIN MagicGraph 128ZV (NM2093)"
+GW.42 = "RDC-GPUWIN MagicGraph 128XD (NM2160)"
+GW.43 = "RDC-GPUWIN MagicGraph 256AV (NM2200)"
+GW.44 = "RDC-GPUWIN MagicMedia 256ZX (NM2360)"
+GW.45 = "RDC-GPUWIN MagicMedia 256XL+ (NM2380)"
+GW.46 = "RDC-GPUWIN MagicGraph 256AV+ (NM2230)"
+GW.47 = "RDC-GPUWIN MagicGraph 128ZV+ (NM2093)"
+GW.48 = "RDC-GPUWIN VX800/VX820 Chrome 9 HC3 Integrated Graphics"
+GW.49 = "RDC-GPUWIN S3 UniChrome Pro (K8M800/K8N800/K8N800A)"
+GW.50 = "RDC-GPUWIN S3 UniChrome Pro"
+GW.51 = "RDC-GPUWIN Apollo CLE266 (VT8623)"
+GW.52 = "RDC-GPUWIN S3 UniChrome Pro (CX700/VX700)"
+GW.53 = "RDC-GPUWIN via (device 3225)"
+GW.54 = "RDC-GPUWIN Chrome 9 (K8M890CE/K8N890CE)"
+GW.55 = "RDC-GPUWIN S3 UniChrome Pro (P4M890)"
+GW.56 = "RDC-GPUWIN S3 UniChrome Pro"
+GW.57 = "RDC-GPUWIN Chrome 9 HC (CN896/VN896/P4M900)"
+GW.58 = "RDC-GPUWIN VX855/VX875 Chrome 9 HCM Integrated Graphics"
+GW.59 = "RDC-GPUWIN Chrome9 HD (VX900 Graphics)"
+GW.60 = "RDC-GPUWIN S3 UniChrome (KM400/KN400/P4M800)"
+GW.61 = "RDC-GPUWIN 3dfx Voodoo Banshee"
+GW.62 = "RDC-GPUWIN 3dfx Voodoo 3"
+GW.63 = "RDC-GPUWIN SM710 LynxEM"
+GW.64 = "RDC-GPUWIN SM712 LynxEM+"
+GW.65 = "RDC-GPUWIN SM720 Lynx3DM"
+GW.66 = "RDC-GPUWIN Z7/Z9 (XG20 core)"
+GW.67 = "RDC-GPUWIN Volari V3XT/V5/V8"
+GW.68 = "RDC-GPUWIN ASPEED Graphics Family"
+GW.69 = "RDC-GPUWIN ast (device 2010)"
+GW.70 = "RDC-GPUWIN 3D Extreme"
+GW.71 = "RDC-GPUWIN Permedia II 2D+3D"
+GW.72 = "RDC-GPUWIN GLINT R3"
+GW.73 = "RDC-GPUWIN S3 ViRGE (86c325)"
+GW.74 = "RDC-GPUWIN S3 Trio 32 vers 0"
+GW.75 = "RDC-GPUWIN S3 Trio32/64/64V+ (86c764/765)"
+GW.76 = "RDC-GPUWIN S3 Aurora64V+ (86cM65)"
+GW.77 = "RDC-GPUWIN S3 Trio 64UV+ (86c767)"
+GW.78 = "RDC-GPUWIN S3 ViRGE/VX (86c988)"
+GW.79 = "RDC-GPUWIN S3 Trio 64V2/DX or /GX (86c775/86c785)"
+GW.80 = "RDC-GPUWIN S3 Plato/PX"
+GW.81 = "RDC-GPUWIN S3 Trio 3D"
+GW.82 = "RDC-GPUWIN S3 ViRGE/DX (86c375)"
+GW.83 = "RDC-GPUWIN S3 ViRGE/GX2"
+GW.84 = "RDC-GPUWIN S3 ViRGE/GX2+ (device 8A11)"
+GW.85 = "RDC-GPUWIN S3 ViRGE/GX2+ (device 8A12)"
+GW.86 = "RDC-GPUWIN S3 Trio 3D/1X (86c360)"
+GW.87 = "RDC-GPUWIN S3 Savage 3D (86c794)"
+GW.88 = "RDC-GPUWIN S3 Savage 3D/MV (86c390)"
+GW.89 = "RDC-GPUWIN S3 Savage 4"
+GW.90 = "RDC-GPUWIN S3 ProSavage PM133"
+GW.91 = "RDC-GPUWIN S3 ProSavage KM133"
+GW.92 = "RDC-GPUWIN S3 ViRGE/MX"
+GW.93 = "RDC-GPUWIN S3 SavageMX-MV (86C270-294)"
+GW.94 = "RDC-GPUWIN S3 SavageMX (82C270-294)"
+GW.95 = "RDC-GPUWIN S3 SavageIX-MV (86C270-294)"
+GW.96 = "RDC-GPUWIN S3 SavageIX (86C270-294)"
+GW.97 = "RDC-GPUWIN S3 SuperSavage MX/128"
+GW.98 = "RDC-GPUWIN S3 SuperSavage MX/64"
+GW.99 = "RDC-GPUWIN S3 SuperSavage MX/64C"
+GW.100 = "RDC-GPUWIN S3 SuperSavage IX/128 SDR"
+GW.101 = "RDC-GPUWIN S3 SuperSavage IX/128 DDR"
+GW.102 = "RDC-GPUWIN S3 SuperSavage IX/64 SDR"
+GW.103 = "RDC-GPUWIN S3 SuperSavage IX/64 DDR"
+GW.104 = "RDC-GPUWIN S3 SuperSavage IX/C SDR"
+GW.105 = "RDC-GPUWIN S3 SuperSavage IX/C DDR"
+GW.106 = "RDC-GPUWIN S3 ProSavageDDR K4M266 (86C380)"
+GW.107 = "RDC-GPUWIN S3 ProSavage KN133 (VT8636A)"
+GW.108 = "RDC-GPUWIN S3 ProSavageDDR P4M266 (VT8751)"
+GW.109 = "RDC-GPUWIN S3 ProSavage8 KM266/KL266 (VT8375)"
+GW.110 = "RDC-GPUWIN S3 Savage 2000 (86C410)"
+GW.111 = "RDC-GPUWIN Stingray (2000PV)"
+REG_SZ       = 0x00000000
+REG_MULTI_SZ = 0x00010000
+REG_DWORD    = 0x00010001

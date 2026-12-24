@@ -1,0 +1,52 @@
+; RDC-GPUWIN 0.1.0 - GPU drivers ported from Linux
+; OEMSETUP.INF for Windows 3.1 and Windows for Workgroups 3.1/3.11 Setup:
+;   Display -> "Other display (Requires disk from OEM)" -> path of this folder
+; GWOTHER.DRV needs 386 enhanced mode and GWOTHER.386 for the GPU drivers (in
+; the .BIN files, which GWOTHER.DRV hands to GWOTHER.386); in standard mode it
+; works through the video BIOS (VBE) only.
+
+[disks]
+1 =. ,"Microsoft Windows 3.1 Disk #1",disk1
+2 =. ,"Microsoft Windows 3.1 Disk #2",disk2
+3 =. ,"Microsoft Windows 3.1 Disk #3",disk3
+G =. ,"RDC-GPUWIN 0.1.0 Display Driver Disk",gwother.drv
+
+[display]
+;profile = driver, description, resolution, 286 grabber, logo code, VDD, 386 grabber, ega.sys, logo data, optional section
+gwother   = G:gwother.drv, "RDC-GPUWIN Auto Mode (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwother
+gwother8  = G:gwother.drv, "RDC-GPUWIN 256 Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwother8
+gwother16 = G:gwother.drv, "RDC-GPUWIN 64K Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwother16
+gwother32 = G:gwother.drv, "RDC-GPUWIN 16M Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwother32
+gwotherl  = G:gwother.drv, "RDC-GPUWIN Auto Mode (Large fonts)", "100,120,120", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwotherl
+
+; file, destination, .ini file, section, old line, new line
+
+[gwother]
+G:gwother.386, 0:system, system.ini, 386Enh, "device=gwother.386", "device=gwother.386"
+G:gwother.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=0"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwother8]
+G:gwother.386, 0:system, system.ini, 386Enh, "device=gwother.386", "device=gwother.386"
+G:gwother.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=8"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwother16]
+G:gwother.386, 0:system, system.ini, 386Enh, "device=gwother.386", "device=gwother.386"
+G:gwother.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=16"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwother32]
+G:gwother.386, 0:system, system.ini, 386Enh, "device=gwother.386", "device=gwother.386"
+G:gwother.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=32"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwotherl]
+G:gwother.386, 0:system, system.ini, 386Enh, "device=gwother.386", "device=gwother.386"
+G:gwother.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=0"
+,, system.ini, GPUWIN, "DPI=", "DPI=120"

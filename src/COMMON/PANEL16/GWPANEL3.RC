@@ -1,0 +1,98 @@
+/* GWPANEL3.RC - the GPUWIN Control Panel for Windows 3.0 to 3.11: one window,
+   every page's controls in it (GWUI.H shows those of the page chosen in the
+   list). SPDX-License-Identifier: GPL-2.0-or-later */
+#include <windows.h>
+#include "GWPANEL.H"
+
+IDI_APP ICON gwpanel.ico
+
+#define NAV BS_OWNERDRAW | WS_TABSTOP
+#define PUSH BS_OWNERDRAW | WS_TABSTOP
+#define PIC BS_OWNERDRAW | WS_DISABLED
+#define CHECK BS_AUTOCHECKBOX | WS_TABSTOP
+#define COMBO CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+IDD_MAIN DIALOG 8, 8, 372, 228
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "GPUWIN Control Panel"
+FONT 8, "Helv"
+BEGIN
+    CONTROL         "&Display", 400, "Button", NAV, 3, 34, 72, 17
+    CONTROL         "&Color", 401, "Button", NAV, 3, 53, 72, 17
+    CONTROL         "&Screen", 402, "Button", NAV, 3, 72, 72, 17
+    CONTROL         "D&river", 403, "Button", NAV, 3, 91, 72, 17
+    CONTROL         "&Mouse", 404, "Button", NAV, 3, 110, 72, 17
+    CONTROL         "In&formation", 405, "Button", NAV, 3, 129, 72, 17
+    CONTROL         "&Tests", 406, "Button", NAV, 3, 148, 72, 17
+    CONTROL         "&About", 407, "Button", NAV, 3, 167, 72, 17
+
+    /* Display */
+    LTEXT           "Resolution", 300, 88, 50, 118, 8
+    LISTBOX         IDC_MODES, 88, 60, 118, 124, LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT           "Colors", 301, 216, 50, 150, 8
+    COMBOBOX        IDC_DEPTH, 216, 60, 150, 80, COMBO
+    LTEXT           "Refresh rate", 302, 216, 80, 150, 8
+    COMBOBOX        IDC_REFRESH, 216, 90, 150, 120, COMBO
+    CONTROL         "&Native mode", IDC_NATIVE, "Button", PUSH, 216, 114, 70, 15
+    LTEXT           "Font size", 303, 216, 138, 60, 8
+    CONTROL         "Small (96 dpi)", IDC_DSMALL, "Button", BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP, 216, 149, 72, 10
+    CONTROL         "Large (120 dpi)", IDC_DLARGE, "Button", BS_AUTORADIOBUTTON, 294, 149, 72, 10
+    LTEXT           "", IDC_CURRENT, 88, 187, 278, 9, WS_GROUP
+    LTEXT           "", IDC_STATUS, 88, 197, 278, 9
+
+    /* Color */
+    LTEXT           "Gamma", 320, 88, 52, 80, 8
+    RTEXT           "", IDC_FGAMMAV, 188, 52, 50, 8
+    SCROLLBAR       IDC_FGAMMA, 88, 62, 150, 10, WS_TABSTOP
+    LTEXT           "Brightness", 321, 88, 80, 80, 8
+    RTEXT           "", IDC_FBRIGHTV, 188, 80, 50, 8
+    SCROLLBAR       IDC_FBRIGHT, 88, 90, 150, 10, WS_TABSTOP
+    LTEXT           "Contrast", 322, 88, 108, 80, 8
+    RTEXT           "", IDC_FCONTRV, 188, 108, 50, 8
+    SCROLLBAR       IDC_FCONTR, 88, 118, 150, 10, WS_TABSTOP
+    CONTROL         "", IDC_FPREVIEW, "Button", PIC, 250, 52, 116, 76
+    CONTROL         "", IDC_FRAMPS, "Button", PIC, 88, 136, 278, 40
+    LTEXT           "", IDC_FNOTE, 88, 182, 278, 18
+    CONTROL         "D&efaults", IDC_FDEFAULT, "Button", PUSH, 88, 208, 54, 15
+
+    /* Screen */
+    LTEXT           "Turn the screen", 330, 88, 52, 88, 8
+    COMBOBOX        IDC_SROT, 178, 50, 188, 80, COMBO
+    LTEXT           "Small resolutions", 331, 88, 70, 88, 8
+    COMBOBOX        IDC_SSCALE, 178, 68, 188, 80, COMBO
+    LTEXT           "Shadow buffer", 332, 88, 88, 88, 8
+    COMBOBOX        IDC_SSHADOW, 178, 86, 188, 80, COMBO
+    CONTROL         "", IDC_SPREVIEW, "Button", PIC, 88, 108, 278, 72
+    LTEXT           "", IDC_SNOTE, 88, 186, 278, 17
+
+    /* Driver */
+    CONTROL         "Use the GPU driver (off: the video BIOS)", IDC_DGPU, "Button", CHECK, 88, 52, 278, 10
+    CONTROL         "&GPU draws the desktop (fills, copies, text)", IDC_DACCEL, "Button", CHECK, 88, 67, 278, 10
+    CONTROL         "&Hardware mouse pointer", IDC_DCURSOR, "Button", CHECK, 88, 82, 278, 10
+    CONTROL         "Debug log (port E9h of a virtual machine)", IDC_DDEBUG, "Button", CHECK, 88, 97, 278, 10
+    LTEXT           "", IDC_DNOTE, 88, 118, 278, 36
+
+    /* Mouse */
+    LTEXT           "Pointer speed", 350, 88, 50, 100, 8
+    LISTBOX         IDC_MSPEED, 88, 60, 100, 47, WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT           "Double-click speed", 351, 200, 50, 100, 8
+    LISTBOX         IDC_MDBL, 200, 60, 100, 31, WS_BORDER | WS_TABSTOP
+    CONTROL         "S&wap left and right buttons", IDC_MSWAP, "Button", CHECK, 88, 122, 200, 10
+    LTEXT           "", IDC_MNOTE, 88, 142, 278, 18
+    CONTROL         "Report ra&te test", IDC_MTEST, "Button", PUSH, 88, 166, 80, 15
+
+    /* Information */
+    CONTROL         "Save re&port", IDC_REPORT, "Button", PUSH, 88, 208, 70, 15
+
+    /* Tests */
+    CONTROL         "Color &bars", IDC_TBARS, "Button", PUSH, 88, 52, 110, 16
+    CONTROL         "&Gradients", IDC_TGRAD, "Button", PUSH, 88, 74, 110, 16
+    CONTROL         "S&harpness and geometry", IDC_TSHARP, "Button", PUSH, 88, 96, 110, 16
+    CONTROL         "Mo&ving bar (frame rate)", IDC_TMOVE, "Button", PUSH, 88, 118, 110, 16
+    CONTROL         "Mo&use report rate", IDC_TMOUSE, "Button", PUSH, 88, 140, 110, 16
+
+    /* every page */
+    CONTROL         "OK", IDOK, "Button", BS_OWNERDRAW | WS_GROUP | WS_TABSTOP, 208, 208, 50, 15
+    CONTROL         "Cancel", IDCANCEL, "Button", PUSH, 262, 208, 50, 15
+    CONTROL         "Apply", IDC_APPLY, "Button", PUSH, 316, 208, 50, 15
+END

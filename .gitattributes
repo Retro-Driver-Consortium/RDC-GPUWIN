@@ -1,0 +1,48 @@
+# Text files use Windows (CRLF) line endings in the repository and in every checkout.
+* text=auto eol=crlf
+*.c text eol=crlf
+*.h text eol=crlf
+*.asm text eol=crlf
+*.inc text eol=crlf
+*.inf text eol=crlf
+*.ini text eol=crlf
+*.def text eol=crlf
+*.rc text eol=crlf
+*.md text eol=crlf
+*.MD text eol=crlf
+*.csv text eol=crlf
+*.CSV text eol=crlf
+*.txt text eol=crlf
+*.TXT text eol=crlf
+*.py text eol=crlf
+*.PY text eol=crlf
+*.sh text eol=crlf
+*.mak text eol=crlf
+*.MAK text eol=crlf
+Makefile text eol=crlf
+# Binaries
+*.sys binary
+*.SYS binary
+*.dll binary
+*.DLL binary
+*.drv binary
+*.DRV binary
+*.vxd binary
+*.VXD binary
+*.386 binary
+*.exe binary
+*.EXE binary
+*.bin binary
+*.BIN binary
+*.fw binary
+*.png binary
+*.zip binary
+*.PNG binary
+*.ICO binary
+*.ico binary
+*.CUR binary
+*.cur binary
+*.BMP binary
+*.bmp binary
+*.ZIP binary
+graphify-out/graph.json merge=graphify

@@ -1,0 +1,4 @@
+LIBRARY gwsnd.dll
+EXPORTS
+    DriverProc
+    wodMessage

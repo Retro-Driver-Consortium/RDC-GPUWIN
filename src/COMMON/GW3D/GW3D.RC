@@ -1,0 +1,41 @@
+/* GW3D.RC - the window of the 3D test (GWUI.H draws it)
+   SPDX-License-Identifier: GPL-2.0-or-later */
+#include <windows.h>
+#include "GW3D.H"
+
+IDI_APP ICON "gw3d.ico"
+
+#define NAV BS_OWNERDRAW | WS_TABSTOP
+#define PUSH BS_OWNERDRAW | WS_TABSTOP
+
+IDD_MAIN DIALOG 8, 8, 372, 256
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN
+CAPTION APP_TITLE
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "OpenGL &1", 400, "Button", NAV, 3, 33, 72, 12
+    CONTROL         "OpenGL &GLSL", 401, "Button", NAV, 3, 45, 72, 12
+    CONTROL         "OpenGL &4", 402, "Button", NAV, 3, 57, 72, 12
+    CONTROL         "OpenGL &ES", 403, "Button", NAV, 3, 69, 72, 12
+    CONTROL         "&Vulkan", 404, "Button", NAV, 3, 81, 72, 12
+    CONTROL         "Open&CL", 405, "Button", NAV, 3, 93, 72, 12
+    CONTROL         "&DirectDraw", 406, "Button", NAV, 3, 105, 72, 12
+    CONTROL         "Direct3D &3", 407, "Button", NAV, 3, 117, 72, 12
+    CONTROL         "Direct3D &5", 408, "Button", NAV, 3, 129, 72, 12
+    CONTROL         "Direct3D &6", 409, "Button", NAV, 3, 141, 72, 12
+    CONTROL         "Direct3D &7", 410, "Button", NAV, 3, 153, 72, 12
+    CONTROL         "Direct3D &8", 411, "Button", NAV, 3, 165, 72, 12
+    CONTROL         "Direct3D &9", 412, "Button", NAV, 3, 177, 72, 12
+    CONTROL         "Direct3D 1&0", 413, "Button", NAV, 3, 189, 72, 12
+    CONTROL         "Direct3D 11", 414, "Button", NAV, 3, 201, 72, 12
+    CONTROL         "Direct3D 12", 415, "Button", NAV, 3, 213, 72, 12
+    CONTROL         "OpenA&L", 416, "Button", NAV, 3, 225, 72, 12
+    CONTROL         "&Report", 417, "Button", NAV, 3, 237, 72, 12
+    LTEXT           "", IDC_VIEW, 88, 50, 278, 160, NOT WS_VISIBLE
+    EDITTEXT        IDC_LOG, 88, 50, 278, 182, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    CONTROL         "&Full screen", IDC_FULL, "Button", PUSH, 88, 237, 58, 15
+    CONTROL         "&Wait for the monitor", IDC_VSYNC, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 152, 240, 84, 10
+    CONTROL         "&Save report", IDC_SAVE, "Button", PUSH, 152, 237, 58, 15
+    CONTROL         "Run &all", IDC_ALL, "Button", PUSH, 252, 237, 54, 15
+    CONTROL         "Close", IDCANCEL, "Button", PUSH, 312, 237, 54, 15
+END

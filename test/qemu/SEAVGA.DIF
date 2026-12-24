@@ -1,0 +1,274 @@
+diff --git a/vgasrc/Kconfig b/vgasrc/Kconfig
+index c8fac36..a3f2ae0 100644
+--- a/vgasrc/Kconfig
++++ b/vgasrc/Kconfig
+@@ -186,6 +186,63 @@ menu "VGA ROM"
+         help
+             Specify specific values for the PCI Vendor and Device IDs.
+ 
++    config VGA_GWMACH64_TABLES
++        depends on VGA_BOCHS
++        bool "ATI Mach64 information tables (GPUWIN gw-mach64)"
++        default n
++        help
++            Add the ATI Mach64 ROM, clock and driver information tables
++            that Mach64 drivers read from the video BIOS.
++
++    config VGA_GWMACH64_PCLK
++        depends on VGA_GWMACH64_TABLES
++        int "Maximum pixel clock in MHz"
++        default 135
++
++    config VGA_GWR128_TABLES
++        depends on VGA_BOCHS
++        bool "ATI Rage 128 information tables (GPUWIN gw-r128)"
++        default n
++        help
++            Add the ATI Rage 128 BIOS header and PLL block that Rage 128
++            drivers read from the video BIOS.
++
++    config VGA_GWRADEON_TABLES
++        depends on VGA_BOCHS
++        bool "ATI Radeon information tables (GPUWIN gw-radeon)"
++        default n
++        help
++            Add the ATI Radeon BIOS header, PLL block and connector table
++            that Radeon drivers read from the video BIOS.
++
++    config VGA_GWRADEON_PPLL_MIN
++        depends on VGA_GWRADEON_TABLES
++        int "Lowest pixel PLL frequency in MHz"
++        default 120
++
++    config VGA_GWRADEON_PPLL_MAX
++        depends on VGA_GWRADEON_TABLES
++        int "Highest pixel PLL frequency in MHz"
++        default 350
++
++    config VGA_GWNV50_TABLES
++        depends on VGA_BOCHS
++        bool "NVIDIA DCB slot (GPUWIN gw-nv50)"
++        default n
++        help
++            Reserve the DCB pointer at 36h; GPUWIN's MKVGA.PY appends the
++            NVIDIA BIT, DCB and PLL tables to the built ROM and fills the
++            pointer in.
++
++    config VGA_GWATOM_TABLES
++        depends on VGA_BOCHS
++        bool "AtomBIOS header slot (GPUWIN gw-avivo)"
++        default n
++        help
++            Reserve the ATI signature and the AtomBIOS header pointer at 48h;
++            GPUWIN's MKVGA.PY appends the AtomBIOS tables to the built ROM
++            and fills the pointer in.
++
+     config VGA_VID
+         depends on VGA_PCI
+         hex
+diff --git a/vgasrc/atom-tables.S b/vgasrc/atom-tables.S
+new file mode 100644
+index 0000000..1ba09e8
+--- /dev/null
++++ b/vgasrc/atom-tables.S
+@@ -0,0 +1,17 @@
++//
++// AtomBIOS header slot for the GPUWIN gw-avivo QEMU model.
++//
++// Radeon drivers find the AtomBIOS ROM header through the word at 48h and
++// check the ATI signature at 30h. GPUWIN's MKVGA.PY appends the AtomBIOS
++// tables (test/qemu/MKATOM.PY) to the built ROM and writes their header's
++// offset here.
++//
++// This file may be distributed under the terms of the GNU LGPLv3 license.
++//
++	.org 0x30
++	.ascii " 761295520"
++
++	.org 0x48
++	.word 0                         // the AtomBIOS ROM header (MKVGA.PY)
++
++	.org 0x80
+diff --git a/vgasrc/mach64-tables.S b/vgasrc/mach64-tables.S
+new file mode 100644
+index 0000000..ec0f666
+--- /dev/null
++++ b/vgasrc/mach64-tables.S
+@@ -0,0 +1,43 @@
++//
++// Mach64 video BIOS information tables for the GPUWIN gw-mach64 QEMU model.
++//
++// Mach64 drivers (Linux atyfb, the Windows Mach64 drivers) read the ROM
++// table pointed to by the word at 48h, the clock table pointed to by the
++// ROM table at offset 10h and the driver information table pointed to by
++// the word at 78h. Frequencies are in 10 kHz units.
++//
++// This file may be distributed under the terms of the GNU LGPLv3 license.
++//
++	.org 0x30
++	.ascii " 761295520"
++
++	.org 0x48
++	.word _m64_rom_table
++
++	.org 0x78
++	.word _m64_drv_info
++
++	.org 0x80
++_m64_rom_table:
++	.org 0x80 + 0x10
++	.word _m64_clock_table
++
++	.org 0xa0
++_m64_clock_table:
++	.word 0                         // unknown
++	.word 1000                      // PCLK_min_freq: 10 MHz
++	.word CONFIG_VGA_GWMACH64_PCLK * 100 // PCLK_max_freq
++	.word 0                         // unknown
++	.word 1432                      // ref_freq: 14.32 MHz
++	.word 0x21                      // ref_divider
++	.word 0                         // unknown
++	.word 0                         // MCLK_pwd
++	.word 6000                      // MCLK_max_freq: 60 MHz
++	.word 6000                      // XCLK_max_freq: 60 MHz
++	.word 0                         // SCLK_freq
++
++	.org 0xc0
++_m64_drv_info:
++	.long 0                         // no LCD driver information table
++
++	.org 0x100
+diff --git a/vgasrc/nv-tables.S b/vgasrc/nv-tables.S
+new file mode 100644
+index 0000000..d7b495b
+--- /dev/null
++++ b/vgasrc/nv-tables.S
+@@ -0,0 +1,13 @@
++//
++// NVIDIA video BIOS slot for the GPUWIN gw-nv50 QEMU model.
++//
++// nouveau finds the DCB through the word at 36h. GPUWIN's MKVGA.PY appends
++// the NVIDIA tables (BIT, DCB, PLL limits; test/qemu/MKNVBIOS.PY) to the
++// built ROM and writes the DCB's offset here.
++//
++// This file may be distributed under the terms of the GNU LGPLv3 license.
++//
++	.org 0x36
++	.word 0                         // the DCB (MKVGA.PY)
++
++	.org 0x80
+diff --git a/vgasrc/r128-tables.S b/vgasrc/r128-tables.S
+new file mode 100644
+index 0000000..c8d3b31
+--- /dev/null
++++ b/vgasrc/r128-tables.S
+@@ -0,0 +1,31 @@
++//
++// Rage 128 video BIOS information tables for the GPUWIN gw-r128 QEMU model.
++//
++// Rage 128 drivers (Linux aty128fb, XFree86 r128) read the BIOS header
++// pointed to by the word at 48h and the PLL block pointed to by the word
++// at header + 30h. Clocks are in 10 kHz units.
++//
++// This file may be distributed under the terms of the GNU LGPLv3 license.
++//
++	.org 0x30
++	.ascii " 761295520"
++
++	.org 0x48
++	.word _r128_bios_header
++
++	.org 0x80
++_r128_bios_header:
++	.org 0x80 + 0x30
++	.word _r128_pll_block
++
++	.org 0xc0
++_r128_pll_block:
++	.org 0xc0 + 0x08
++	.word 10300                     // XCLK: 103 MHz
++	.org 0xc0 + 0x0e
++	.word 2950                      // reference clock: 29.50 MHz
++	.word 0x3b                      // reference divider
++	.long 12500                     // PPLL minimum: 125 MHz
++	.long 25000                     // PPLL maximum: 250 MHz
++
++	.org 0x100
+diff --git a/vgasrc/radeon-tables.S b/vgasrc/radeon-tables.S
+new file mode 100644
+index 0000000..6053c17
+--- /dev/null
++++ b/vgasrc/radeon-tables.S
+@@ -0,0 +1,46 @@
++//
++// Radeon video BIOS information tables for the GPUWIN gw-radeon QEMU model.
++//
++// Radeon drivers (Linux radeonfb, X.Org radeon) read the BIOS header
++// pointed to by the word at 48h; in it, the PLL block pointer at 30h, the
++// flat panel table pointer at 40h (none) and the connector table pointer
++// at 50h. Clocks are in 10 kHz units. The connectors: DVI-I (DVI DDC, the
++// TV DAC, the internal TMDS) and CRT (VGA DDC, the primary DAC).
++//
++// This file may be distributed under the terms of the GNU LGPLv3 license.
++//
++	.org 0x30
++	.ascii " 761295520"
++
++	.org 0x48
++	.word _radeon_bios_header
++
++	.org 0x80
++_radeon_bios_header:
++	.org 0x80 + 0x30
++	.word _radeon_pll_block
++	.org 0x80 + 0x40
++	.word 0                         // no flat panel table
++	.org 0x80 + 0x50
++	.word _radeon_connectors
++
++	.org 0xd4
++_radeon_pll_block:
++	.org 0xd4 + 0x08
++	.word 16650                     // engine clock: 166.5 MHz
++	.word 16650                     // memory clock: 166.5 MHz
++	.org 0xd4 + 0x0e
++	.word 2700                      // reference clock: 27.00 MHz
++	.word 12                        // reference divider
++	.long CONFIG_VGA_GWRADEON_PPLL_MIN * 100 // PPLL minimum
++	.long CONFIG_VGA_GWRADEON_PPLL_MAX * 100 // PPLL maximum
++
++	.org 0xf0
++_radeon_connectors:
++	.byte 0x10                      // one chip
++	.byte 0x02                      // chip 0, two connectors
++	.word 0x3201                    // DVI-I, DVI DDC, TV DAC
++	.word 0x2300                    // CRT, VGA DDC, primary DAC
++	.word 0
++
++	.org 0x100
+diff --git a/vgasrc/vgaentry.S b/vgasrc/vgaentry.S
+index f9624fc..f55270d 100644
+--- a/vgasrc/vgaentry.S
++++ b/vgasrc/vgaentry.S
+@@ -43,6 +43,21 @@ _rom_header_signature:
+ #if CONFIG_VGA_ATI
+ #include "ati-tables.S"
+ #endif
++#if CONFIG_VGA_GWMACH64_TABLES
++#include "mach64-tables.S"
++#endif
++#if CONFIG_VGA_GWR128_TABLES
++#include "r128-tables.S"
++#endif
++#if CONFIG_VGA_GWRADEON_TABLES
++#include "radeon-tables.S"
++#endif
++#if CONFIG_VGA_GWATOM_TABLES
++#include "atom-tables.S"
++#endif
++#if CONFIG_VGA_GWNV50_TABLES
++#include "nv-tables.S"
++#endif
+ 
+ /****************************************************************
+  * Entry points

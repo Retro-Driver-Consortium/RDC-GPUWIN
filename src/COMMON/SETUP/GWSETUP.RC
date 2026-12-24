@@ -1,0 +1,28 @@
+/* GWSETUP.RC - the window of the setup (GWUI.H draws it)
+   SPDX-License-Identifier: GPL-2.0-or-later */
+#include <windows.h>
+#include "GWSETUP.H"
+
+IDI_APP ICON "gwsetup.ico"
+
+#define NAV BS_OWNERDRAW | WS_TABSTOP
+#define PUSH BS_OWNERDRAW | WS_TABSTOP
+#define CHECK BS_AUTOCHECKBOX | WS_TABSTOP | NOT WS_VISIBLE
+
+IDD_MAIN DIALOG 8, 8, 372, 216
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "GPUWIN Setup"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "&Setup", 400, "Button", NAV, 3, 34, 72, 17
+    CONTROL         "&Details", 401, "Button", NAV, 3, 53, 72, 17
+    CONTROL         "&Notes", 402, "Button", NAV, 3, 72, 72, 17
+    CONTROL         "The &display driver", IDC_DRIVER, "Button", CHECK, 88, 75, 270, 10
+    CONTROL         "&OpenGL, Vulkan, DirectX, OpenCL and OpenAL", IDC_3D, "Button", CHECK, 88, 97, 270, 10
+    CONTROL         "Use GPUWIN's DirectDraw and Direct3D 8/&9 in place of Microsoft's", IDC_NEWDX, "Button", CHECK, 88, 119, 270, 10
+    CONTROL         "&Control Panel and 3D Test with their icons", IDC_MENU, "Button", CHECK, 88, 141, 270, 10
+    CONTROL         "&Restart Windows when it is done", IDC_RESTART, "Button", CHECK, 88, 163, 270, 10
+    EDITTEXT        IDC_LOG, 88, 50, 278, 138, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    CONTROL         "&Install", IDC_GO, "Button", PUSH, 252, 196, 54, 15
+    CONTROL         "Close", IDCANCEL, "Button", PUSH, 312, 196, 54, 15
+END

@@ -1,0 +1,163 @@
+/* GWPANEL.RC - the GPUWIN Control Panel for Win32: one window, every page's
+   controls in it (GWUI.H shows those of the page chosen in the list).
+   SPDX-License-Identifier: GPL-2.0-or-later */
+#include <windows.h>
+#include "GWPANEL.H"
+
+IDI_APP ICON "gwpanel.ico"
+
+#define NAV BS_OWNERDRAW | WS_TABSTOP
+#define PUSH BS_OWNERDRAW | WS_TABSTOP
+#define PIC BS_OWNERDRAW | WS_DISABLED
+#define CHECK BS_AUTOCHECKBOX | WS_TABSTOP
+#define COMBO CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+IDD_MAIN DIALOG 8, 8, 372, 228
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "GPUWIN Control Panel"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "&Display", 400, "Button", NAV, 3, 34, 72, 17
+    CONTROL         "&Monitors", 401, "Button", NAV, 3, 53, 72, 17
+    CONTROL         "&Color", 402, "Button", NAV, 3, 72, 72, 17
+    CONTROL         "&Screen", 403, "Button", NAV, 3, 91, 72, 17
+    CONTROL         "D&river", 404, "Button", NAV, 3, 110, 72, 17
+    CONTROL         "M&ouse", 405, "Button", NAV, 3, 129, 72, 17
+    CONTROL         "&3D graphics", 406, "Button", NAV, 3, 148, 72, 17
+    CONTROL         "In&formation", 407, "Button", NAV, 3, 167, 72, 17
+    CONTROL         "&Tests", 408, "Button", NAV, 3, 186, 72, 17
+    CONTROL         "&About", 409, "Button", NAV, 3, 205, 72, 17
+
+    /* Display */
+    LTEXT           "Resolution", 300, 88, 50, 118, 8
+    LISTBOX         IDC_MODES, 88, 60, 118, 124, LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT           "Colors", 301, 216, 50, 150, 8
+    COMBOBOX        IDC_DEPTH, 216, 60, 150, 80, COMBO
+    LTEXT           "Refresh rate", 302, 216, 80, 150, 8
+    COMBOBOX        IDC_REFRESH, 216, 90, 150, 120, COMBO
+    CONTROL         "&Native mode", IDC_NATIVE, "Button", PUSH, 216, 114, 70, 15
+    CONTROL         "Rates above the monitor's &limits, too", IDC_ALLRATES, "Button", CHECK, 216, 138, 150, 10
+    LTEXT           "Lists every rate the graphics chip can set. A rate the monitor cannot show leaves it dark: "
+                    "the old mode comes back after 15 seconds.", 303, 216, 151, 150, 33
+    LTEXT           "", IDC_CURRENT, 88, 187, 278, 9
+    LTEXT           "", IDC_STATUS, 88, 197, 278, 9
+
+    /* Monitors */
+    CONTROL         "", IDC_NPICTURE, "Button", PIC, 88, 50, 278, 66
+    LTEXT           "&Picture", 310, 88, 124, 40, 8
+    COMBOBOX        IDC_NLAYOUT, 130, 122, 236, 100, COMBO
+    LTEXT           "", IDC_NTEXT, 88, 141, 278, 34
+    LTEXT           "", IDC_NNOTE, 88, 178, 278, 26
+
+    /* Color */
+    LTEXT           "Channel", 323, 88, 52, 50, 8
+    COMBOBOX        IDC_FCHAN, 138, 50, 100, 80, COMBO
+    LTEXT           "Gamma", 320, 88, 70, 80, 8
+    RTEXT           "", IDC_FGAMMAV, 188, 70, 50, 8
+    SCROLLBAR       IDC_FGAMMA, 88, 79, 150, 10, WS_TABSTOP
+    LTEXT           "Brightness", 321, 88, 93, 80, 8
+    RTEXT           "", IDC_FBRIGHTV, 188, 93, 50, 8
+    SCROLLBAR       IDC_FBRIGHT, 88, 102, 150, 10, WS_TABSTOP
+    LTEXT           "Contrast", 322, 88, 116, 80, 8
+    RTEXT           "", IDC_FCONTRV, 188, 116, 50, 8
+    SCROLLBAR       IDC_FCONTR, 88, 125, 150, 10, WS_TABSTOP
+    CONTROL         "", IDC_FPREVIEW, "Button", PIC, 250, 52, 116, 83
+    CONTROL         "", IDC_FRAMPS, "Button", PIC, 88, 142, 278, 40
+    LTEXT           "", IDC_FNOTE, 88, 186, 278, 17
+    CONTROL         "D&efaults", IDC_FDEFAULT, "Button", PUSH, 88, 208, 54, 15
+
+    /* Screen */
+    LTEXT           "Turn the screen", 330, 88, 52, 88, 8
+    COMBOBOX        IDC_SROT, 178, 50, 188, 80, COMBO
+    LTEXT           "Small resolutions", 331, 88, 70, 88, 8
+    COMBOBOX        IDC_SSCALE, 178, 68, 188, 80, COMBO
+    LTEXT           "Shadow buffer", 332, 88, 88, 88, 8
+    COMBOBOX        IDC_SSHADOW, 178, 86, 188, 80, COMBO
+    CONTROL         "", IDC_SPREVIEW, "Button", PIC, 88, 108, 278, 72
+    LTEXT           "", IDC_SNOTE, 88, 186, 278, 17
+
+    /* Driver */
+    CONTROL         "&GPU draws the desktop (fills, copies, text)", IDC_DACCEL, "Button", CHECK, 88, 52, 278, 10
+    CONTROL         "&Hardware mouse pointer", IDC_DCURSOR, "Button", CHECK, 88, 67, 278, 10
+    LTEXT           "Interrupts", 340, 88, 88, 88, 8
+    COMBOBOX        IDC_DIRQ, 178, 86, 188, 80, COMBO
+    LTEXT           "Without an interrupt", 341, 88, 106, 88, 8
+    COMBOBOX        IDC_DPOLL, 178, 104, 188, 80, COMBO
+    CONTROL         "Debug log (port E9h of a virtual machine)", IDC_DDEBUG, "Button", CHECK, 88, 124, 278, 10
+    LTEXT           "", IDC_DNOTE, 88, 144, 278, 56
+
+    /* Mouse */
+    LTEXT           "Pointer speed", 350, 88, 50, 100, 8
+    LISTBOX         IDC_MSPEED, 88, 60, 100, 47, WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT           "Double-click speed", 351, 200, 50, 100, 8
+    LISTBOX         IDC_MDBL, 200, 60, 100, 31, WS_BORDER | WS_TABSTOP
+    CONTROL         "S&wap left and right buttons", IDC_MSWAP, "Button", CHECK, 88, 122, 200, 10
+    LTEXT           "", IDC_MNOTE, 88, 142, 278, 18
+    CONTROL         "&Pointers...", IDC_MPANEL, "Button", PUSH, 88, 166, 70, 15
+    CONTROL         "Report ra&te test", IDC_MTEST, "Button", PUSH, 164, 166, 80, 15
+
+    /* 3D graphics */
+    LTEXT           "OpenGL driver", 360, 88, 50, 60, 8
+    COMBOBOX        IDC_GGL, 150, 48, 216, 80, COMBO
+    EDITTEXT        IDC_GTEXT, 88, 66, 278, 134, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    CONTROL         "&Query", IDC_GQUERY, "Button", PUSH, 88, 208, 34, 15
+    CONTROL         "D&XDIAG", IDC_GDXDIAG, "Button", PUSH, 125, 208, 38, 15
+    CONTROL         "3D t&est", IDC_GTEST, "Button", PUSH, 166, 208, 38, 15
+
+    /* Information */
+    CONTROL         "Save re&port", IDC_REPORT, "Button", PUSH, 88, 208, 70, 15
+
+    /* Tests */
+    CONTROL         "Color &bars", IDC_TBARS, "Button", PUSH, 88, 52, 110, 16
+    CONTROL         "&Gradients", IDC_TGRAD, "Button", PUSH, 88, 74, 110, 16
+    CONTROL         "S&harpness and geometry", IDC_TSHARP, "Button", PUSH, 88, 96, 110, 16
+    CONTROL         "Mo&ving bar (frame rate)", IDC_TMOVE, "Button", PUSH, 88, 118, 110, 16
+    CONTROL         "Mo&use report rate", IDC_TMOUSE, "Button", PUSH, 88, 140, 110, 16
+
+    /* every page */
+    CONTROL         "OK", IDOK, "Button", BS_OWNERDRAW | WS_GROUP | WS_TABSTOP, 208, 208, 50, 15
+    CONTROL         "Cancel", IDCANCEL, "Button", PUSH, 262, 208, 50, 15
+    CONTROL         "Apply", IDC_APPLY, "Button", PUSH, 316, 208, 50, 15
+END
+
+IDD_KEEP DIALOG 60, 60, 200, 74
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_CLIPCHILDREN
+CAPTION "GPUWIN Control Panel"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "", IDC_KTEXT, 12, 12, 176, 26
+    CONTROL         "&Keep it", IDOK, "Button", PUSH, 40, 50, 56, 15
+    CONTROL         "&Go back", IDCANCEL, "Button", PUSH, 104, 50, 56, 15
+END
+
+IDD_SWITCH DIALOG 60, 60, 312, 76
+STYLE DS_MODALFRAME | WS_POPUP
+CAPTION "GPUWIN Monitors"
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     0,9,0,0
+PRODUCTVERSION  0,9,0,0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Retro-Driver-Consortium\0"
+            VALUE "FileDescription",  "GPUWIN Control Panel\0"
+            VALUE "FileVersion",      "0.9\0"
+            VALUE "InternalName",     "gwpanel\0"
+            VALUE "OriginalFilename", "GWPANEL.EXE\0"
+            VALUE "ProductName",      "GPUWIN\0"
+            VALUE "ProductVersion",   "0.9\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

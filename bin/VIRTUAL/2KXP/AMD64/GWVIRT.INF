@@ -1,0 +1,98 @@
+; RDC-GPUWIN 0.1.0 - GPU drivers ported from Linux
+; Windows XP x64 and Server 2003 x64 (Plug and Play)
+;
+; Device Manager > Display adapters > (adapter) > Update Driver >
+;   Install from a specific location > Don't search > Have Disk > this folder.
+
+[Version]
+Signature="$Windows NT$"
+Provider=%RDC%
+ClassGUID={4D36E968-E325-11CE-BFC1-08002BE10318}
+Class=Display
+DriverVer=12/19/2026,0.1.0.0
+
+[DestinationDirs]
+DefaultDestDir  = 11
+gwvirt.Miniport = 12
+gwvirt.Display  = 11
+
+[SourceDisksNames]
+1 = %Disk%,,,
+
+[SourceDisksFiles]
+gwvirt.sys = 1
+gwvirt.dll = 1
+
+[Manufacturer]
+%RDC% = GWVIRT.Mfg, NTamd64
+
+[GWVIRT.Mfg.NTamd64]
+%GW.0% = gwvirt, PCI\VEN_1013&DEV_00B8&SUBSYS_00015853
+%GW.1% = gwvirt, PCI\VEN_1013&DEV_00B8&SUBSYS_11001AF4
+%GW.2% = gwvirt, PCI\VEN_1234&DEV_1111
+%GW.3% = gwvirt, PCI\VEN_15AD&DEV_0405
+%GW.4% = gwvirt, PCI\VEN_15AD&DEV_0406
+%GW.5% = gwvirt, PCI\VEN_15AD&DEV_0710
+%GW.6% = gwvirt, PCI\VEN_1AF4&DEV_1050
+%GW.7% = gwvirt, PCI\VEN_1B36&DEV_0100
+%GW.8% = gwvirt, PCI\VEN_4321&DEV_1111
+%GW.9% = gwvirt, PCI\VEN_80EE&DEV_BEEF
+
+[gwvirt]
+CopyFiles = gwvirt.Miniport, gwvirt.Display
+
+[gwvirt.Miniport]
+gwvirt.sys
+
+[gwvirt.Display]
+gwvirt.dll
+
+[gwvirt.SoftwareSettings]
+AddReg = gwvirt_SoftwareDeviceSettings
+
+[gwvirt_SoftwareDeviceSettings]
+HKR,, MultiFunctionSupported,       %REG_DWORD%,    1    ; a card with an HDMI sound function:
+                                                         ; without this Windows does not start it
+HKR,, InstalledDisplayDrivers,      %REG_MULTI_SZ%, gwvirt
+HKR,, VgaCompatible,                %REG_DWORD%,    0
+HKR,, DefaultSettings.BitsPerPel,   %REG_DWORD%,    16
+HKR,, DefaultSettings.XResolution,  %REG_DWORD%,    800
+HKR,, DefaultSettings.YResolution,  %REG_DWORD%,    600
+HKR,, DefaultSettings.VRefresh,     %REG_DWORD%,    60
+
+[gwvirt.GeneralConfigData]
+MaximumDeviceMemoryConfiguration = 128
+
+[gwvirt.Services]
+AddService = gwvirt, 0x00000002, gwvirt_Service_Inst, gwvirt_EventLog_Inst
+
+[gwvirt_Service_Inst]
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 1                  ; SERVICE_SYSTEM_START
+ErrorControl   = 0                  ; SERVICE_ERROR_IGNORE
+LoadOrderGroup = Video
+ServiceBinary  = %12%\gwvirt.sys
+
+[gwvirt_EventLog_Inst]
+AddReg = gwvirt_EventLog_AddReg
+
+[gwvirt_EventLog_AddReg]
+HKR,,EventMessageFile,0x00020000,"%SystemRoot%\System32\IoLogMsg.dll;%SystemRoot%\System32\drivers\gwvirt.sys"
+HKR,,TypesSupported,0x00010001,7
+
+[Strings]
+RDC          = "RDC"
+Disk         = "RDC-GPUWIN 0.1.0 for Windows NT"
+GW.0 = "RDC-GPUWIN Cirrus Logic GD5446"
+GW.1 = "RDC-GPUWIN Cirrus Logic GD5446"
+GW.2 = "RDC-GPUWIN QEMU Standard VGA"
+GW.3 = "RDC-GPUWIN VMware SVGA II"
+GW.4 = "RDC-GPUWIN VMware SVGA III"
+GW.5 = "RDC-GPUWIN VMware SVGA"
+GW.6 = "RDC-GPUWIN Red Hat virtio-gpu"
+GW.7 = "RDC-GPUWIN Red Hat QXL"
+GW.8 = "RDC-GPUWIN Bochs VGA"
+GW.9 = "RDC-GPUWIN VirtualBox Graphics Adapter"
+REG_SZ       = 0x00000000
+REG_MULTI_SZ = 0x00010000
+REG_DWORD    = 0x00010001

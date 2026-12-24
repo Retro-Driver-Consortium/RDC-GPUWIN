@@ -1,0 +1,27 @@
+# Build output
+obj/
+OBJ/
+build/
+BUILD/
+*.o
+*.obj
+*.OBJ
+*.lib
+*.LIB
+*.map
+*.MAP
+*.pdb
+*.err
+*.ERR
+# Upstream trees are fetched by tools/FETCH.PY, not committed
+upstream/
+__pycache__/
+# Microsoft files used as build inputs (stock resources), not committed
+msfiles/
+graphify-out/
+
+# MKBIN work directories
+work/
+
+# 67 MB each: made by src/COMMON/MESA/BUILD.PY, in the released archive only
+bin/GL/*/GWSW3D.DLL

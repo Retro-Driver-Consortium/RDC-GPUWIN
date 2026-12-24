@@ -1,0 +1,62 @@
+; RDC-GPUWIN 0.1.0 - GPU drivers ported from Linux
+; OEMSETUP.INF for Windows 3.1 and Windows for Workgroups 3.1/3.11 Setup:
+;   Display -> "Other display (Requires disk from OEM)" -> path of this folder
+; GWAMD.DRV needs 386 enhanced mode and GWAMD.386 for the GPU drivers (in
+; the .BIN files, which GWAMD.DRV hands to GWAMD.386); in standard mode it
+; works through the video BIOS (VBE) only.
+
+[disks]
+1 =. ,"Microsoft Windows 3.1 Disk #1",disk1
+2 =. ,"Microsoft Windows 3.1 Disk #2",disk2
+3 =. ,"Microsoft Windows 3.1 Disk #3",disk3
+G =. ,"RDC-GPUWIN 0.1.0 Display Driver Disk",gwamd.drv
+
+[display]
+;profile = driver, description, resolution, 286 grabber, logo code, VDD, 386 grabber, ega.sys, logo data, optional section
+gwamd   = G:gwamd.drv, "RDC-GPUWIN Auto Mode (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwamd
+gwamd8  = G:gwamd.drv, "RDC-GPUWIN 256 Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwamd8
+gwamd16 = G:gwamd.drv, "RDC-GPUWIN 64K Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwamd16
+gwamd32 = G:gwamd.drv, "RDC-GPUWIN 16M Colors (Small fonts)", "100,96,96", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwamd32
+gwamdl  = G:gwamd.drv, "RDC-GPUWIN Auto Mode (Large fonts)", "100,120,120", 2:vgacolor.2gr, 2:vgalogo.lgo, 2:vddvga30.386, 2:vga30.3gr,, 2:vgalogo.rle, gwamdl
+
+; file, destination, .ini file, section, old line, new line
+
+[gwamd]
+G:gwamd.386, 0:system, system.ini, 386Enh, "device=gwamd.386", "device=gwamd.386"
+G:gwamd1.bin, 0:system
+G:gwamd2.bin, 0:system
+G:gwamd3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=0"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwamd8]
+G:gwamd.386, 0:system, system.ini, 386Enh, "device=gwamd.386", "device=gwamd.386"
+G:gwamd1.bin, 0:system
+G:gwamd2.bin, 0:system
+G:gwamd3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=8"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwamd16]
+G:gwamd.386, 0:system, system.ini, 386Enh, "device=gwamd.386", "device=gwamd.386"
+G:gwamd1.bin, 0:system
+G:gwamd2.bin, 0:system
+G:gwamd3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=16"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwamd32]
+G:gwamd.386, 0:system, system.ini, 386Enh, "device=gwamd.386", "device=gwamd.386"
+G:gwamd1.bin, 0:system
+G:gwamd2.bin, 0:system
+G:gwamd3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=32"
+,, system.ini, GPUWIN, "DPI=", "DPI=96"
+
+[gwamdl]
+G:gwamd.386, 0:system, system.ini, 386Enh, "device=gwamd.386", "device=gwamd.386"
+G:gwamd1.bin, 0:system
+G:gwamd2.bin, 0:system
+G:gwamd3.bin, 0:system
+,, system.ini, GPUWIN, "Depth=", "Depth=0"
+,, system.ini, GPUWIN, "DPI=", "DPI=120"

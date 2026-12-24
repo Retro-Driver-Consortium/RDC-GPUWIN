@@ -1,0 +1,30 @@
+; GW3D's Direct3D 9 scene, pixel shader. SPDX-License-Identifier: GPL-2.0-or-later
+; c0.x: 1 for the ring (two colours), 0 for the cube (the texture)
+ps_2_0
+def c1, 0.324443, 0.486664, 0.811107, 1.0
+def c2, 0.16, 0.84, 0.6, 48.0
+def c3, 1.0, 0.62, 0.10, 0.5
+def c4, 0.86, 0.12, 0.10, 2.0
+dcl t0.xyz
+dcl t1.xyz
+dcl t2.xy
+dcl_2d s0
+texld r0, t2, s0
+nrm r1.xyz, t0
+mov r2.xyz, -t1
+nrm r3.xyz, r2
+add r3.xyz, r3, c1
+nrm r4.xyz, r3
+dp3_sat r1.w, r1, c1
+dp3_sat r4.w, r1, r4
+pow r4.w, r4.w, c2.w
+mad r5.x, t2.y, c4.w, t2.x
+frc r5.x, r5.x
+add r5.x, r5.x, -c3.w
+cmp r5.xyz, r5.x, c4, c3
+lrp r6.xyz, c0.x, r5, r0
+mad r1.w, r1.w, c2.y, c2.x
+mul r6.xyz, r6, r1.w
+mad r6.xyz, r4.w, c2.z, r6
+mov r6.w, c1.w
+mov oC0, r6
